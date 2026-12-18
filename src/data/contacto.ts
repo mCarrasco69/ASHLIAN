@@ -3,7 +3,10 @@
 export const contactData = {
   email: 'contacto@ashlian.com',
   phone: '+504 8966-7649',
-  whatsapp: '50489667649',
+  phoneHref: 'tel:+50489667649',
+  // Número que recibe los mensajes de WhatsApp (formulario, botón flotante y "Cotizar").
+  // Para pruebas, define VITE_WHATSAPP_NUMBER en .env.local (no se sube a git).
+  whatsapp: (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined) || '50489667649',
   address: {
     street: '', // TODO: agregar calle o referencia real
     city: 'Tegucigalpa',
@@ -24,15 +27,31 @@ export const contactData = {
   },
 };
 
-// Service options for contact form
+/** Enlace de WhatsApp al número configurado, con el mensaje ya escrito. */
+export const whatsappUrl = (text?: string) =>
+  `https://wa.me/${contactData.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
+
+// Opciones del formulario de cotización
 export const serviceOptions = [
-  { value: '', label: 'Selecciona un servicio' },
-  { value: 'reparacion-motores', label: 'Reparación de Motores' },
-  { value: 'rectificacion-motores', label: 'Rectificación de Motores' },
-  { value: 'overhaul-vehiculos', label: 'Overhaul de Vehículos' },
-  { value: 'mecanica-automotriz', label: 'Mecánica Automotriz' },
-  { value: 'ingenieria-mecanica', label: 'Ingeniería Mecánica Industrial' },
-  { value: 'fabricacion-piezas', label: 'Fabricación de Piezas' },
-  { value: 'soldadura-tecnica', label: 'Soldadura Técnica' },
-  { value: 'otro', label: 'Otro' },
+  {
+    group: 'Automotriz',
+    options: [
+      'Reparación de Motores',
+      'Rectificación de Motores',
+      'Overhaul de Vehículos',
+      'Mecánica Especializada',
+    ],
+  },
+  {
+    group: 'Industrial',
+    options: [
+      'Soldadura Técnica',
+      'Fabricación de Piezas',
+      'Tornería',
+      'Fresado',
+      'Mantenimiento Industrial',
+      'Ingeniería Mecánica',
+    ],
+  },
+  { group: 'Otro', options: ['Otro / No estoy seguro'] },
 ];

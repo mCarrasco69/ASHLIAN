@@ -14,7 +14,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { contactData } from '@/data/contacto';
+import { whatsappUrl } from '@/data/contacto';
 import { cn } from '@/lib/utils';
 
 interface ServiceCard {
@@ -109,9 +109,7 @@ const services: Record<Category, ServiceCard[]> = {
 };
 
 const whatsappLink = (title: string) =>
-  `https://wa.me/${contactData.whatsapp}?text=${encodeURIComponent(
-    `Hola, quiero cotizar el servicio de: ${title}`
-  )}`;
+  whatsappUrl(`Hola, quiero cotizar el servicio de: ${title}`);
 
 export default function Servicios() {
   const [active, setActive] = useState<Category>('automotriz');
@@ -226,9 +224,7 @@ export default function Servicios() {
             técnico. Estamos tan seguros de nuestro trabajo que lo respaldamos por escrito.
           </p>
           <a
-            href={`https://wa.me/${contactData.whatsapp}`}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#cotizar"
             className="bg-white text-secondary font-bold px-6 py-3 rounded-xl hover:bg-primary hover:text-white transition-colors whitespace-nowrap"
           >
             Solicitar cotización

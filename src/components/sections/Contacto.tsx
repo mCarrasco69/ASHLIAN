@@ -2,6 +2,7 @@ import { Phone, Mail, MapPin, Clock, ChevronDown, ChevronUp } from 'lucide-react
 import { contactData } from '@/data/contacto';
 import { motion } from 'framer-motion';
 import { useState } from 'react';
+import FormularioCotizacion from './FormularioCotizacion';
 
 export default function Contacto() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -52,21 +53,25 @@ export default function Contacto() {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-black text-primary mb-4">Información de contacto</h2>
+          <h2 className="text-4xl md:text-5xl font-black text-primary mb-4">Contacto y cotizaciones</h2>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto">
             Estamos listos para ayudarte con tus necesidades automotrices e industriales
           </p>
         </motion.div>
 
         <div className="space-y-16">
-          {/* Two Column Layout */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+          {/* Formulario + información */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-7">
+              <FormularioCotizacion />
+            </div>
+
             {/* Contact Information */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="bg-gradient-to-br from-primary/5 to-primary/10 rounded-2xl p-8 border border-primary/10 hover:border-primary/30 hover:shadow-xl transition-all duration-300 flex flex-col"
+              className="lg:col-span-5 bg-gradient-to-br from-primary/5 to-primary/10 rounded-2xl p-6 md:p-8 border border-primary/10 flex flex-col"
             >
               <h3 className="text-2xl font-black text-primary mb-6">Información de Contacto</h3>
               <ul className="space-y-5">
@@ -75,7 +80,7 @@ export default function Contacto() {
                     icon: Phone,
                     label: 'Teléfono',
                     value: contactData.phone,
-                    href: `tel:+${contactData.whatsapp}`,
+                    href: contactData.phoneHref,
                   },
                   {
                     icon: Mail,
@@ -134,34 +139,35 @@ export default function Contacto() {
               </div>
             </motion.div>
 
-            {/* Google Maps */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="relative h-full min-h-[320px]"
-            >
-              <a
-                href={contactData.location.mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="relative bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow h-full block"
-              >
-                <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6268.123456789!2d-87.1969148!3d14.0981372!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f6fa38c052bf5cb:0x409e71ae053c1947!2sCentro+Mec%C3%A1nico+Industrial+ASHLIAN!5e0!3m2!1ses!4shn!4v1718892800000!5m2!1ses!4shn"
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0, height: '100%', pointerEvents: 'none' }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  title="Ubicación en Google Maps - Centro Mecánico Industrial ASHLIAN"
-                  className="w-full h-full"
-                />
-                <div className="absolute inset-0 bg-transparent cursor-pointer" />
-              </a>
-            </motion.div>
           </div>
+
+          {/* Google Maps */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="relative h-72 md:h-80"
+          >
+            <a
+              href={contactData.location.mapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow h-full block"
+            >
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6268.123456789!2d-87.1969148!3d14.0981372!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f6fa38c052bf5cb:0x409e71ae053c1947!2sCentro+Mec%C3%A1nico+Industrial+ASHLIAN!5e0!3m2!1ses!4shn!4v1718892800000!5m2!1ses!4shn"
+                width="100%"
+                height="100%"
+                style={{ border: 0, height: '100%', pointerEvents: 'none' }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Ubicación en Google Maps - Centro Mecánico Industrial ASHLIAN"
+                className="w-full h-full"
+              />
+              <div className="absolute inset-0 bg-transparent cursor-pointer" />
+            </a>
+          </motion.div>
 
           {/* FAQ Section */}
           <div>

@@ -60,7 +60,7 @@ export default function Footer() {
             <h4 className="text-base font-bold mb-3 text-secondary">Contacto</h4>
             <ul className="space-y-2 text-gray-300 text-sm">
               <li>
-                <a href={`tel:+${contactData.whatsapp}`} className="flex items-center gap-2 hover:text-white transition-colors">
+                <a href={contactData.phoneHref} className="flex items-center gap-2 hover:text-white transition-colors">
                   <Phone className="w-4 h-4 text-secondary flex-shrink-0" />
                   {contactData.phone}
                 </a>

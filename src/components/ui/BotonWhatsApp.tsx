@@ -1,5 +1,6 @@
 import { Send, X } from 'lucide-react';
 import { useState } from 'react';
+import { whatsappUrl } from '@/data/contacto';
 
 export default function BotonWhatsApp() {
   const [isOpen, setIsOpen] = useState(false);
@@ -7,7 +8,7 @@ export default function BotonWhatsApp() {
 
   const handleSend = () => {
     const finalMessage = message.trim() || 'Hola, necesito información';
-    window.open(`https://wa.me/50489667649?text=${encodeURIComponent(finalMessage)}`, '_blank');
+    window.open(whatsappUrl(finalMessage), '_blank');
     setMessage('');
     setIsOpen(false);
   };
