@@ -1,7 +1,14 @@
 import industrialImg from '@/assets/images/industrial.webp';
 import { motion } from 'framer-motion';
-import { Award, ArrowRight, ChevronDown } from 'lucide-react';
+import { Award, ArrowRight, ChevronDown, CalendarCheck, ShieldCheck, Wrench, MapPin } from 'lucide-react';
 import Boton from '@/components/ui/Boton';
+
+const stats = [
+  { icon: CalendarCheck, value: '15+', label: 'años de experiencia' },
+  { icon: ShieldCheck, value: '6–12', label: 'meses de garantía' },
+  { icon: Wrench, value: '10', label: 'servicios especializados' },
+  { icon: MapPin, value: 'TGU', label: 'Tegucigalpa, Honduras' },
+];
 
 export default function Inicio() {
 
@@ -13,7 +20,7 @@ export default function Inicio() {
       <div className="absolute inset-0 z-0">
         <img
           src={industrialImg}
-          alt="Industrial Background"
+          alt=""
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-primary/90 via-primary/75 to-primary/70" />
@@ -69,18 +76,41 @@ export default function Inicio() {
               transition={{ duration: 0.8, delay: 0.5 }}
               className="flex flex-wrap gap-4"
             >
-              <a href="#about" className="inline-block">
-                <Boton variant="secondary" size="lg" className="group">
-                  Conócenos
+              <a href="#cotizar" className="inline-block">
+                <Boton variant="secondary" size="lg" className="group" tabIndex={-1}>
+                  Cotizar ahora
                   <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                 </Boton>
               </a>
               <a href="#services" className="inline-block">
-                <Boton variant="outline" size="lg" className="bg-white/10 text-white border-white/30 hover:bg-white/20">
-                  Ver Servicios
+                <Boton
+                  variant="outline"
+                  size="lg"
+                  tabIndex={-1}
+                  className="bg-white/10 text-white border-white/30 hover:bg-white/20"
+                >
+                  Ver servicios
                 </Boton>
               </a>
             </motion.div>
+
+            {/* Cifras */}
+            <motion.ul
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.7 }}
+              className="grid grid-cols-2 md:grid-cols-4 gap-px overflow-hidden rounded-2xl border border-white/15 bg-white/15 backdrop-blur-sm max-w-3xl"
+            >
+              {stats.map(({ icon: Icon, value, label }) => (
+                <li key={label} className="flex items-center gap-3 bg-primary/60 px-4 py-4">
+                  <Icon className="w-6 h-6 text-secondary flex-shrink-0" />
+                  <div className="leading-tight">
+                    <div className="text-xl font-black text-white">{value}</div>
+                    <div className="text-xs text-gray-300">{label}</div>
+                  </div>
+                </li>
+              ))}
+            </motion.ul>
           </motion.div>
         </div>
       </div>
@@ -90,7 +120,7 @@ export default function Inicio() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 1 }}
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
+        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 hidden lg:block"
       >
         <motion.div
           animate={{ y: [0, 10, 0] }}
