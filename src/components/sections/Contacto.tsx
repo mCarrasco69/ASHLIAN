@@ -17,7 +17,7 @@ export default function Contacto() {
     },
     {
       question: '¿Ofrecen garantía en sus servicios?',
-      answer: 'Sí, ofrecemos 12 meses de garantía en todos nuestros servicios de reparación.',
+      answer: 'Sí. Según el tipo de trabajo, la garantía va de 6 a 12 meses. Te la confirmamos por escrito en la cotización.',
     },
     {
       question: '¿Atienden a particulares y empresas?',

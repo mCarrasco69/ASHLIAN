@@ -1,4 +1,4 @@
-import industrialImg from '@/assets/images/industrial.png';
+import industrialImg from '@/assets/images/industrial.webp';
 import { motion } from 'framer-motion';
 import { Award, ArrowRight, ChevronDown } from 'lucide-react';
 import Boton from '@/components/ui/Boton';

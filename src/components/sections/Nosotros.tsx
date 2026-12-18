@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Target, Award, Heart, ChevronDown } from 'lucide-react';
-import soladorImg from '@/assets/images/solador.png';
+import soladorImg from '@/assets/images/solador.webp';
 
 export default function Nosotros() {
   const [showMore, setShowMore] = useState(false);

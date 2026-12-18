@@ -38,7 +38,7 @@ export default function Proceso() {
     {
       number: '5',
       title: 'Entrega con Garantía',
-      description: 'Entrega del motor con garantía de 6 meses y certificación de calidad',
+      description: 'Entrega del motor con garantía de 6 a 12 meses y certificación de calidad',
       icon: <CheckCircle className="w-8 h-8" />,
       badge: 'Garantizado',
       badgeColor: 'bg-secondary/10 text-secondary',

@@ -19,7 +19,7 @@ export default function IndicadoresConfianza() {
     },
     {
       icon: <CheckCircle className="w-8 h-8" />,
-      title: 'Garantía 12 Meses',
+      title: 'Garantía 6 a 12 Meses',
       description: 'Cobertura total en reparaciones',
     },
   ];

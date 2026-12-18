@@ -216,14 +216,14 @@ export default function Servicios() {
           <div className="flex items-center gap-4">
             <ShieldCheck className="w-14 h-14 flex-shrink-0" />
             <div>
-              <div className="text-5xl font-black leading-none">6</div>
+              <div className="text-4xl font-black leading-none whitespace-nowrap">6 a 12</div>
               <div className="font-semibold">meses de garantía</div>
             </div>
           </div>
           <div className="hidden md:block w-px self-stretch bg-white/30" />
           <p className="text-white/90 text-center md:text-left flex-1">
-            Todos nuestros servicios incluyen garantía, cobertura total y soporte técnico. Estamos
-            tan seguros de nuestro trabajo que lo respaldamos por escrito.
+            Todos nuestros trabajos incluyen garantía de 6 a 12 meses según el servicio, con soporte
+            técnico. Estamos tan seguros de nuestro trabajo que lo respaldamos por escrito.
           </p>
           <a
             href={`https://wa.me/${contactData.whatsapp}`}
