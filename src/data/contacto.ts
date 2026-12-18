@@ -1,19 +1,19 @@
 // Contact Information
 
 export const contactData = {
-  email: 'contacto@ashlian.com',
-  phone: '+504 8966-7649',
-  phoneHref: 'tel:+50489667649',
+  email: 'ashlian.hn@gmail.com',
+  phone: '+504 3206-3910',
+  phoneHref: 'tel:+50432063910',
   // Número que recibe los mensajes de WhatsApp (formulario, botón flotante y "Cotizar").
   // Para pruebas, define VITE_WHATSAPP_NUMBER en .env.local (no se sube a git).
   whatsapp: (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined) || '50489667649',
   address: {
-    street: '', // TODO: agregar calle o referencia real
+    street: 'Boulevard Morazán, contiguo a Oriflame, frente a BAC Credomatic',
     city: 'Tegucigalpa',
     state: 'Francisco Morazán',
     zipCode: '',
     country: 'Honduras',
-    fullAddress: 'Tegucigalpa, Francisco Morazán, Honduras',
+    fullAddress: 'Boulevard Morazán, contiguo a Oriflame, frente a BAC Credomatic, Tegucigalpa',
   },
   hours: {
     weekdays: '8:00 AM - 6:00 PM',
