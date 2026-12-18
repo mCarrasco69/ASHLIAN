@@ -4,11 +4,11 @@ import {
   MapPin,
   Clock,
   ChevronDown,
-  ChevronUp,
+  MessageCircle,
   Navigation,
   ExternalLink,
 } from 'lucide-react';
-import { contactData } from '@/data/contacto';
+import { contactData, whatsappUrl } from '@/data/contacto';
 import { motion } from 'framer-motion';
 import { useState } from 'react';
 import FormularioCotizacion from './FormularioCotizacion';
@@ -35,6 +35,21 @@ export default function Contacto() {
       question: '¿Atienden a particulares y empresas?',
       answer:
         'Sí, atendemos tanto a conductores particulares como a empresas con flotas vehiculares.',
+    },
+    // TODO: confirmar con el cliente las respuestas de las 3 preguntas siguientes
+    {
+      question: '¿Cuánto tarda una reparación o rectificación?',
+      answer:
+        'Depende del trabajo y de la disponibilidad de repuestos. Después del diagnóstico te damos un tiempo estimado de entrega.',
+    },
+    {
+      question: '¿Trabajan con motores diésel y de gasolina?',
+      answer: 'Sí. Trabajamos con motores de gasolina y diésel, de vehículos livianos y pesados.',
+    },
+    {
+      question: '¿Puedo llevar mi propia pieza o repuesto?',
+      answer:
+        'Sí. Revisamos la pieza antes de instalarla y te avisamos si está en buen estado para el trabajo.',
     },
   ];
 
@@ -208,45 +223,66 @@ export default function Contacto() {
             />
           </motion.div>
 
-          {/* FAQ Section */}
+          {/* Preguntas frecuentes */}
           <div>
-            <h3 className="text-2xl font-black text-primary mb-6 text-center">
+            <h3 className="text-2xl md:text-3xl font-black text-primary mb-6 text-center">
               Preguntas Frecuentes
             </h3>
-            <div className="space-y-4">
-              {faqs.map((faq, index) => (
-                <div
-                  key={index}
-                  className="bg-gradient-to-br from-primary/5 to-primary/10 rounded-xl border border-primary/10 overflow-hidden"
-                >
-                  <button
-                    type="button"
-                    onClick={() => toggleFaq(index)}
-                    aria-expanded={openFaq === index}
-                    className="w-full px-6 py-4 flex items-center justify-between gap-4 text-left cursor-pointer"
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 lg:gap-4 items-start">
+              {faqs.map((faq, index) => {
+                const isOpen = openFaq === index;
+                return (
+                  <div
+                    key={faq.question}
+                    className={`rounded-xl border bg-white overflow-hidden transition-colors ${
+                      isOpen
+                        ? 'border-secondary/40 shadow-sm'
+                        : 'border-line hover:border-primary/30'
+                    }`}
                   >
-                    <span className="font-semibold text-primary">{faq.question}</span>
-                    {openFaq === index ? (
-                      <ChevronUp className="w-5 h-5 text-secondary" />
-                    ) : (
-                      <ChevronDown className="w-5 h-5 text-primary" />
-                    )}
-                  </button>
-                  <motion.div
-                    initial={false}
-                    animate={{
-                      height: openFaq === index ? 'auto' : 0,
-                      opacity: openFaq === index ? 1 : 0,
-                    }}
-                    transition={{ duration: 0.2, ease: 'linear' }}
-                    className="overflow-hidden"
-                  >
-                    <div className="px-6 py-4 bg-primary">
-                      <p className="text-white">{faq.answer}</p>
-                    </div>
-                  </motion.div>
-                </div>
-              ))}
+                    <button
+                      type="button"
+                      onClick={() => toggleFaq(index)}
+                      aria-expanded={isOpen}
+                      aria-controls={`faq-${index}`}
+                      className={`w-full px-5 py-4 flex items-center justify-between gap-4 text-left border-l-4 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-secondary ${
+                        isOpen ? 'border-secondary' : 'border-transparent'
+                      }`}
+                    >
+                      <span className="font-semibold text-primary">{faq.question}</span>
+                      <ChevronDown
+                        className={`w-5 h-5 flex-shrink-0 transition-transform duration-300 ${
+                          isOpen ? 'rotate-180 text-secondary' : 'text-primary/60'
+                        }`}
+                      />
+                    </button>
+                    <motion.div
+                      id={`faq-${index}`}
+                      initial={false}
+                      animate={{ height: isOpen ? 'auto' : 0, opacity: isOpen ? 1 : 0 }}
+                      transition={{ duration: 0.25, ease: 'easeOut' }}
+                      className="overflow-hidden"
+                    >
+                      <p className="px-5 pb-4 pl-6 text-muted leading-relaxed border-l-4 border-secondary">
+                        {faq.answer}
+                      </p>
+                    </motion.div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 text-center">
+              <p className="text-primary font-semibold">¿No encontraste tu respuesta?</p>
+              <a
+                href={whatsappUrl('Hola, tengo una pregunta sobre sus servicios')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1ebe5b] px-5 py-2.5 font-bold text-white transition-colors"
+              >
+                <MessageCircle className="w-5 h-5" />
+                Escríbenos por WhatsApp
+              </a>
             </div>
           </div>
         </div>
