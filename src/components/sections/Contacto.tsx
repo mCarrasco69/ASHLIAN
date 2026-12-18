@@ -7,6 +7,14 @@ import {
   MessageCircle,
   Navigation,
   ExternalLink,
+  ListChecks,
+  ShieldCheck,
+  Users,
+  Hourglass,
+  Fuel,
+  Package,
+  HelpCircle,
+  type LucideIcon,
 } from 'lucide-react';
 import { contactData, whatsappUrl } from '@/data/contacto';
 import { motion } from 'framer-motion';
@@ -16,37 +24,44 @@ import FormularioCotizacion from './FormularioCotizacion';
 export default function Contacto() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
-  const faqs = [
+  const faqs: { icon: LucideIcon; question: string; answer: string }[] = [
     {
+      icon: Clock,
       question: '¿Cuánto tiempo tardan en responder una cotización?',
       answer: 'Respondemos en menos de 24 horas hábiles. Para urgencias, contáctanos por WhatsApp.',
     },
     {
+      icon: ListChecks,
       question: '¿Qué servicios pueden cotizar?',
       answer:
         'Reparación de motores, rectificación, overhaul, soldadura técnica, fabricación de piezas industriales y más.',
     },
     {
+      icon: ShieldCheck,
       question: '¿Ofrecen garantía en sus servicios?',
       answer:
         'Sí. Según el tipo de trabajo, la garantía va de 6 a 12 meses. Te la confirmamos por escrito en la cotización.',
     },
     {
+      icon: Users,
       question: '¿Atienden a particulares y empresas?',
       answer:
         'Sí, atendemos tanto a conductores particulares como a empresas con flotas vehiculares.',
     },
     // TODO: confirmar con el cliente las respuestas de las 3 preguntas siguientes
     {
+      icon: Hourglass,
       question: '¿Cuánto tarda una reparación o rectificación?',
       answer:
         'Depende del trabajo y de la disponibilidad de repuestos. Después del diagnóstico te damos un tiempo estimado de entrega.',
     },
     {
+      icon: Fuel,
       question: '¿Trabajan con motores diésel y de gasolina?',
       answer: 'Sí. Trabajamos con motores de gasolina y diésel, de vehículos livianos y pesados.',
     },
     {
+      icon: Package,
       question: '¿Puedo llevar mi propia pieza o repuesto?',
       answer:
         'Sí. Revisamos la pieza antes de instalarla y te avisamos si está en buen estado para el trabajo.',
@@ -56,6 +71,25 @@ export default function Contacto() {
   const toggleFaq = (index: number) => {
     setOpenFaq(openFaq === index ? null : index);
   };
+  const ctaCard = (extra: string) => (
+    <div
+      className={`${extra} relative overflow-hidden rounded-2xl bg-white/5 border border-white/10 p-6 text-white`}
+    >
+      <HelpCircle className="absolute -right-4 -bottom-4 w-28 h-28 text-white/5" />
+      <p className="text-lg font-black mb-1">¿No encontraste tu respuesta?</p>
+      <p className="text-sm text-white/70 mb-5">Escríbenos y te respondemos lo antes posible.</p>
+      <a
+        href={whatsappUrl('Hola, tengo una pregunta sobre sus servicios')}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="relative inline-flex items-center gap-2 rounded-xl bg-secondary hover:bg-secondary-dark px-5 py-3 font-bold text-white transition-colors"
+      >
+        <MessageCircle className="w-5 h-5" />
+        Escríbenos por WhatsApp
+      </a>
+    </div>
+  );
+
   return (
     <section id="contact" className="py-20 bg-white relative overflow-hidden">
       {/* Background Pattern */}
@@ -224,20 +258,36 @@ export default function Contacto() {
           </motion.div>
 
           {/* Preguntas frecuentes */}
-          <div>
-            <h3 className="text-2xl md:text-3xl font-black text-primary mb-6 text-center">
-              Preguntas Frecuentes
-            </h3>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 lg:gap-4 items-start">
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary to-primary-deep p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+            <div className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-secondary/10 blur-3xl" />
+            {/* Lado izquierdo: presentación y contacto */}
+            <div className="relative lg:col-span-4 lg:sticky lg:top-28 self-start">
+              <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-[0.15em] text-secondary mb-3">
+                <span className="h-0.5 w-6 bg-secondary" />
+                Resolvemos tus dudas
+              </p>
+              <h3 className="text-3xl md:text-4xl font-black text-white leading-tight mb-3">
+                Preguntas Frecuentes
+              </h3>
+              <p className="text-[#C9D1E6] leading-relaxed mb-6">
+                Lo que más nos preguntan antes de traer su motor o su pieza al taller.
+              </p>
+
+              {ctaCard('hidden lg:block')}
+            </div>
+
+            {/* Lado derecho: preguntas */}
+            <div className="relative lg:col-span-8 space-y-3">
               {faqs.map((faq, index) => {
                 const isOpen = openFaq === index;
+                const Icon = faq.icon;
                 return (
                   <div
                     key={faq.question}
-                    className={`rounded-xl border bg-white overflow-hidden transition-colors ${
+                    className={`rounded-2xl border border-l-4 transition-colors duration-300 ${
                       isOpen
-                        ? 'border-secondary/40 shadow-sm'
-                        : 'border-line hover:border-primary/30'
+                        ? 'bg-white/10 border-white/15 border-l-secondary'
+                        : 'bg-white/5 border-white/10 border-l-white/10 hover:bg-white/[0.08]'
                     }`}
                   >
                     <button
@@ -245,16 +295,25 @@ export default function Contacto() {
                       onClick={() => toggleFaq(index)}
                       aria-expanded={isOpen}
                       aria-controls={`faq-${index}`}
-                      className={`w-full px-5 py-4 flex items-center justify-between gap-4 text-left border-l-4 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-secondary ${
-                        isOpen ? 'border-secondary' : 'border-transparent'
-                      }`}
+                      className="w-full flex items-center gap-4 p-4 sm:p-5 text-left rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
                     >
-                      <span className="font-semibold text-primary">{faq.question}</span>
-                      <ChevronDown
-                        className={`w-5 h-5 flex-shrink-0 transition-transform duration-300 ${
-                          isOpen ? 'rotate-180 text-secondary' : 'text-primary/60'
+                      <span
+                        className={`w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0 transition-colors duration-300 ${
+                          isOpen ? 'bg-secondary text-white' : 'bg-secondary/15 text-secondary'
                         }`}
-                      />
+                      >
+                        <Icon className="w-5 h-5" />
+                      </span>
+                      <span className="flex-1 font-bold text-white">{faq.question}</span>
+                      <span
+                        className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
+                          isOpen
+                            ? 'bg-secondary/15 text-secondary rotate-180'
+                            : 'bg-white/5 text-white/60'
+                        }`}
+                      >
+                        <ChevronDown className="w-4 h-4" />
+                      </span>
                     </button>
                     <motion.div
                       id={`faq-${index}`}
@@ -263,26 +322,14 @@ export default function Contacto() {
                       transition={{ duration: 0.25, ease: 'easeOut' }}
                       className="overflow-hidden"
                     >
-                      <p className="px-5 pb-4 pl-6 text-muted leading-relaxed border-l-4 border-secondary">
+                      <p className="px-4 sm:px-5 pb-5 sm:pl-[5.25rem] text-[#C9D1E6] leading-relaxed">
                         {faq.answer}
                       </p>
                     </motion.div>
                   </div>
                 );
               })}
-            </div>
-
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 text-center">
-              <p className="text-primary font-semibold">¿No encontraste tu respuesta?</p>
-              <a
-                href={whatsappUrl('Hola, tengo una pregunta sobre sus servicios')}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1ebe5b] px-5 py-2.5 font-bold text-white transition-colors"
-              >
-                <MessageCircle className="w-5 h-5" />
-                Escríbenos por WhatsApp
-              </a>
+              {ctaCard('lg:hidden mt-6')}
             </div>
           </div>
         </div>
