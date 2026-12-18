@@ -2,28 +2,39 @@ import { NAVIGATION } from '@/lib/constants';
 import { companyData } from '@/data/empresa';
 import { contactData } from '@/data/contacto';
 import { scrollBehavior } from '@/lib/utils';
-import { Mail, Phone, MapPin, Clock } from 'lucide-react';
+import { Mail, Phone, MapPin, Clock, ExternalLink } from 'lucide-react';
+import { whatsappUrl } from '@/data/contacto';
+
+const INTEREST_LINKS = [
+  { label: 'Ubicación en Google Maps', href: contactData.location.mapUrl },
+  { label: 'Escríbenos por WhatsApp', href: whatsappUrl('Hola, vengo del sitio web de ASHLIAN') },
+  { label: 'NHTSA: seguridad vial y llamados a revisión', href: 'https://www.nhtsa.gov/es' },
+  {
+    label: 'Cómo funciona un motor de combustión',
+    href: 'https://es.wikipedia.org/wiki/Motor_de_combusti%C3%B3n_interna',
+  },
+  { label: 'Qué es la soldadura', href: 'https://es.wikipedia.org/wiki/Soldadura' },
+];
 
 export default function Footer() {
   const handleScroll = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     const targetId = href.replace('#', '');
     const element = document.getElementById(targetId);
-    if (element) {
-      const headerOffset = 80;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: scrollBehavior(),
-      });
+    if (!element) {
+      // Página interna: volver al inicio en esa sección
+      window.location.assign(`/${href}`);
+      return;
     }
+    const headerOffset = 80;
+    const offsetPosition = element.getBoundingClientRect().top + window.scrollY - headerOffset;
+    window.scrollTo({ top: offsetPosition, behavior: scrollBehavior() });
   };
 
   return (
     <footer className="bg-primary-deep text-white">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Logo y descripción */}
           <div className="lg:col-span-1">
             <div className="mb-4">
@@ -95,10 +106,38 @@ export default function Footer() {
               </li>
             </ul>
           </div>
+
+          {/* Enlaces de interés */}
+          <div>
+            <h4 className="text-base font-bold mb-3 text-secondary">Enlaces de interés</h4>
+            <ul className="space-y-2 text-gray-300 text-sm">
+              {INTEREST_LINKS.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 hover:text-white transition-colors"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5 text-secondary flex-shrink-0" />
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
-        <div className="border-t border-gray-700 mt-6 pt-4 text-center text-gray-400">
+        <div className="border-t border-white/10 mt-8 pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-gray-400">
           <p className="text-xs">{companyData.legal.copyright}</p>
+          <nav aria-label="Páginas legales" className="flex gap-5 text-xs">
+            <a href="/terminos" className="hover:text-white transition-colors">
+              Términos de Uso
+            </a>
+            <a href="/privacidad" className="hover:text-white transition-colors">
+              Aviso de Privacidad
+            </a>
+          </nav>
         </div>
       </div>
     </footer>

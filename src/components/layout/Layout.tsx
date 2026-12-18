@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { MotionConfig } from 'framer-motion';
+import { Analytics } from '@vercel/analytics/react';
 import Header from './Header';
 import Footer from './Footer';
 import BotonWhatsApp from '@/components/ui/BotonWhatsApp';
@@ -17,6 +18,7 @@ export default function Layout({ children, className = '' }: LayoutProps) {
         <main className={`flex-grow ${className}`}>{children}</main>
         <Footer />
         <BotonWhatsApp />
+        <Analytics />
       </div>
     </MotionConfig>
   );

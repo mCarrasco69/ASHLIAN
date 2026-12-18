@@ -14,6 +14,9 @@ import {
   Fuel,
   Package,
   HelpCircle,
+  CalendarCheck,
+  ClipboardList,
+  Ruler,
   type LucideIcon,
 } from 'lucide-react';
 import { contactData, whatsappUrl } from '@/data/contacto';
@@ -65,6 +68,25 @@ export default function Contacto() {
       question: '¿Puedo llevar mi propia pieza o repuesto?',
       answer:
         'Sí. Revisamos la pieza antes de instalarla y te avisamos si está en buen estado para el trabajo.',
+    },
+    // TODO: confirmar con el cliente las respuestas de las 3 preguntas siguientes
+    {
+      icon: CalendarCheck,
+      question: '¿Atienden sin cita?',
+      answer:
+        'Sí, puedes llegar al taller en horario de atención. Te recomendamos escribirnos antes por WhatsApp para atenderte más rápido.',
+    },
+    {
+      icon: ClipboardList,
+      question: '¿Cómo solicito una cotización?',
+      answer:
+        'Llena el formulario de esta página o escríbenos por WhatsApp con los datos del vehículo o la pieza y, si puedes, fotos del problema.',
+    },
+    {
+      icon: Ruler,
+      question: '¿Fabrican piezas a partir de una muestra o un plano?',
+      answer:
+        'Sí. Con la pieza original, una muestra o un plano con medidas evaluamos si es posible fabricarla y te enviamos la cotización.',
     },
   ];
 

@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/terminos", "destination": "/index.html" },
+    { "source": "/privacidad", "destination": "/index.html" }
+  ]
+}

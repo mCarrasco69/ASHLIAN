@@ -10,7 +10,11 @@ const HEADER_OFFSET = 72;
 const scrollToSection = (href: string) => {
   const id = href.replace('#', '');
   const element = document.getElementById(id);
-  if (!element) return;
+  if (!element) {
+    // Estamos en una página interna: volver al inicio en esa sección
+    window.location.href = `/${href}`;
+    return;
+  }
   const top = element.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET;
   window.scrollTo({ top, behavior: scrollBehavior() });
 };
@@ -18,7 +22,10 @@ const scrollToSection = (href: string) => {
 export default function Header() {
   const isScrolled = useScroll();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('hero');
+  // En páginas internas (/terminos, /privacidad) no se marca ninguna sección
+  const [activeSection, setActiveSection] = useState(() =>
+    window.location.pathname === '/' ? 'hero' : ''
+  );
 
   // Sección activa: la que ocupa el centro de la pantalla
   useEffect(() => {
@@ -51,6 +58,16 @@ export default function Header() {
       observer.disconnect();
       mutation.disconnect();
     };
+  }, []);
+
+  // Al llegar con un ancla (p. ej. /#contact desde una página interna), ir a la sección
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!hash || hash === '#hero') return;
+    const timer = window.setTimeout(() => {
+      if (document.getElementById(hash.slice(1))) scrollToSection(hash);
+    }, 600);
+    return () => window.clearTimeout(timer);
   }, []);
 
   // Menú móvil: bloquear scroll y cerrar con Escape
