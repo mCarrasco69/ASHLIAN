@@ -10,7 +10,7 @@ export default function Header() {
   // Detectar sección activa al hacer scroll
   useEffect(() => {
     const handleScroll = () => {
-      const sections = NAVIGATION.map(item => item.href.replace('#', ''));
+      const sections = [...NAVIGATION.map(item => item.href.replace('#', '')), 'contact'];
       const scrollPosition = window.scrollY + 100;
 
       for (const section of sections) {

@@ -2,20 +2,20 @@
 
 export const contactData = {
   email: 'contacto@ashlian.com',
-  phone: '+89667649',
+  phone: '+504 8966-7649',
   whatsapp: '50489667649',
   address: {
-    street: 'Av. Industrial 123',
-    city: 'tegucigalpa',
-    state: 'tg',
-    zipCode: '06600',
-    country: 'honduras',
-    fullAddress: 'Av. Industrial 123, tegucigalpa, tg 06600, honduras',
+    street: '', // TODO: agregar calle o referencia real
+    city: 'Tegucigalpa',
+    state: 'Francisco Morazán',
+    zipCode: '',
+    country: 'Honduras',
+    fullAddress: 'Tegucigalpa, Francisco Morazán, Honduras',
   },
   hours: {
-    weekdays: 'Lunes a Viernes: 8:00 AM - 6:00 PM',
-    saturday: 'Sábado: 9:00 AM - 2:00 PM',
-    sunday: 'Domingo: Cerrado',
+    weekdays: '8:00 AM - 6:00 PM',
+    saturday: '9:00 AM - 2:00 PM',
+    sunday: 'Cerrado',
   },
   location: {
     lat: 14.0981372,

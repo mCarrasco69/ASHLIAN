@@ -69,98 +69,69 @@ export default function Contacto() {
               className="bg-gradient-to-br from-primary/5 to-primary/10 rounded-2xl p-8 border border-primary/10 hover:border-primary/30 hover:shadow-xl transition-all duration-300 flex flex-col"
             >
               <h3 className="text-2xl font-black text-primary mb-6">Información de Contacto</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <motion.div
-                  whileHover={{ x: 5 }}
-                  className="flex items-start gap-4 cursor-pointer"
-                >
-                  <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                    <motion.div
-                      whileHover={{ rotate: 360 }}
-                      transition={{ duration: 0.6 }}
-                    >
-                      <Phone className="w-6 h-6 text-primary" />
-                    </motion.div>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-primary mb-1">Teléfono</h4>
+              <ul className="space-y-5">
+                {[
+                  {
+                    icon: Phone,
+                    label: 'Teléfono',
+                    value: contactData.phone,
+                    href: `tel:+${contactData.whatsapp}`,
+                  },
+                  {
+                    icon: Mail,
+                    label: 'Correo',
+                    value: contactData.email,
+                    href: `mailto:${contactData.email}`,
+                  },
+                  {
+                    icon: MapPin,
+                    label: 'Ubicación',
+                    value: contactData.address.fullAddress,
+                    href: contactData.location.mapUrl,
+                  },
+                ].map(({ icon: Icon, label, value, href }) => (
+                  <li key={label}>
                     <a
-                      href={`tel:${contactData.phone}`}
-                      className="text-gray-600 hover:text-primary transition-colors"
+                      href={href}
+                      target={label === 'Ubicación' ? '_blank' : undefined}
+                      rel={label === 'Ubicación' ? 'noopener noreferrer' : undefined}
+                      className="group flex items-center gap-4"
                     >
-                      {contactData.phone}
+                      <span className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0 transition-colors group-hover:bg-secondary">
+                        <Icon className="w-6 h-6 text-primary transition-colors group-hover:text-white" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-sm font-semibold text-primary">{label}</span>
+                        <span className="block text-gray-600 break-words group-hover:text-primary transition-colors">
+                          {value}
+                        </span>
+                      </span>
                     </a>
-                  </div>
-                </motion.div>
+                  </li>
+                ))}
+              </ul>
 
-                <motion.div
-                  whileHover={{ x: 5 }}
-                  className="flex items-start gap-4 cursor-pointer"
-                >
-                  <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                    <motion.div
-                      whileHover={{ rotate: 360 }}
-                      transition={{ duration: 0.6 }}
-                    >
-                      <Mail className="w-6 h-6 text-primary" />
-                    </motion.div>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-primary mb-1">Correo</h4>
-                    <a
-                      href={`mailto:${contactData.email}`}
-                      className="text-gray-600 hover:text-primary transition-colors"
-                    >
-                      {contactData.email}
-                    </a>
-                  </div>
-                </motion.div>
-
-                <motion.div
-                  whileHover={{ x: 5 }}
-                  className="flex items-start gap-4 cursor-pointer"
-                >
-                  <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                    <motion.div
-                      whileHover={{ rotate: 360 }}
-                      transition={{ duration: 0.6 }}
-                    >
-                      <MapPin className="w-6 h-6 text-primary" />
-                    </motion.div>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-primary mb-1">Ubicación</h4>
-                    <p className="text-gray-600">{contactData.address.fullAddress}</p>
-                  </div>
-                </motion.div>
+              {/* Horarios */}
+              <div className="mt-8 bg-white/70 rounded-xl p-6 border border-primary/10">
+                <div className="flex items-center gap-3 mb-4">
+                  <Clock className="w-6 h-6 text-secondary" />
+                  <h4 className="text-lg font-black text-primary">Horarios de Atención</h4>
+                </div>
+                <dl className="divide-y divide-primary/10">
+                  {[
+                    { day: 'Lunes a Viernes', hours: contactData.hours.weekdays },
+                    { day: 'Sábado', hours: contactData.hours.saturday },
+                    { day: 'Domingo', hours: contactData.hours.sunday },
+                  ].map(({ day, hours }) => (
+                    <div key={day} className="flex items-center justify-between gap-4 py-2.5">
+                      <dt className="text-gray-800 font-semibold">{day}</dt>
+                      <dd className={hours === 'Cerrado' ? 'text-secondary font-semibold' : 'text-gray-600'}>
+                        {hours}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
-
-              {/* Horarios Full Width */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.4 }}
-                className="mt-8 bg-gradient-to-br from-primary/5 to-primary/10 rounded-xl p-6 border border-primary/10"
-              >
-                <div className="flex items-center gap-4 mb-4">
-                  <Clock className="w-8 h-8 text-primary" />
-                  <h4 className="text-xl font-black text-primary">Horarios de Atención</h4>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="bg-white/50 rounded-lg p-4">
-                    <p className="text-gray-800 font-semibold mb-1">Lunes a Viernes</p>
-                    <p className="text-gray-600 text-lg">{contactData.hours.weekdays}</p>
-                  </div>
-                  <div className="bg-white/50 rounded-lg p-4">
-                    <p className="text-gray-800 font-semibold mb-1">Sábado</p>
-                    <p className="text-gray-600 text-lg">{contactData.hours.saturday}</p>
-                  </div>
-                  <div className="bg-white/50 rounded-lg p-4">
-                    <p className="text-gray-800 font-semibold mb-1">Domingo</p>
-                    <p className="text-gray-600 text-lg">{contactData.hours.sunday}</p>
-                  </div>
-                </div>
-              </motion.div>
             </motion.div>
 
             {/* Google Maps */}
@@ -168,7 +139,7 @@ export default function Contacto() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
-              className="relative h-full"
+              className="relative h-full min-h-[320px]"
             >
               <a
                 href={contactData.location.mapUrl}
@@ -201,10 +172,11 @@ export default function Contacto() {
                   key={index}
                   className="bg-gradient-to-br from-primary/5 to-primary/10 rounded-xl border border-primary/10 overflow-hidden"
                 >
-                  <div
+                  <button
+                    type="button"
                     onClick={() => toggleFaq(index)}
-                    className="w-full px-6 py-4 flex items-center justify-between text-left"
-                    style={{ backgroundColor: 'transparent', transition: 'none', cursor: 'default' }}
+                    aria-expanded={openFaq === index}
+                    className="w-full px-6 py-4 flex items-center justify-between gap-4 text-left cursor-pointer"
                   >
                     <span className="font-semibold text-primary">{faq.question}</span>
                     {openFaq === index ? (
@@ -212,7 +184,7 @@ export default function Contacto() {
                     ) : (
                       <ChevronDown className="w-5 h-5 text-primary" />
                     )}
-                  </div>
+                  </button>
                   <motion.div
                     initial={false}
                     animate={{

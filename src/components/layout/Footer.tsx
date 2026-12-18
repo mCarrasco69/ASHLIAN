@@ -39,7 +39,7 @@ export default function Footer() {
           <div>
             <h4 className="text-base font-bold mb-3 text-secondary">Navegación</h4>
             <ul className="space-y-2">
-              {NAVIGATION.map((item) => (
+              {[...NAVIGATION, { name: 'Contacto', href: '#contact' }].map((item) => (
                 <li key={item.name}>
                   <a
                     href={item.href}
