@@ -1,87 +1,80 @@
-// Gallery Data
+// Galería de trabajos reales del taller
 
-export const galleryData = [
+export interface GalleryItem {
+  id: string;
+  title: string;
+  image: string;
+  category: string;
+  description: string;
+}
+
+export const galleryData: GalleryItem[] = [
   {
-    id: 'gallery-1',
-    title: 'Motor 1',
+    id: 'motor-desarmado',
+    title: 'Desarmado de motor para reparación',
     image: '/images/motor1.jpeg',
     category: 'Motores',
-description: 'Reparación completa de motor diesel: desmontaje, inspección, reemplazo de piezas desgastadas y rearmado con componentes originales.',
-    order: 1,
-    active: true,
+    description:
+      'Motor desmontado para inspección completa y reemplazo de las piezas desgastadas antes del rearmado.',
   },
   {
-    id: 'gallery-2',
-    title: 'Rectificación',
+    id: 'culata-rectificada',
+    title: 'Culata rectificada',
     image: '/images/retificion.jpeg',
     category: 'Rectificación',
-description: 'Rectificación de bloque de motor: rectificado de cilindros, pulido de superficies y ajuste de tolerancias para restaurar compresión óptima.',
-    order: 2,
-    active: true,
+    description:
+      'Superficie de la culata rectificada y asientos de válvulas listos para un sellado correcto.',
   },
   {
-    id: 'gallery-2-2',
-    title: 'Rectificación 2',
+    id: 'extraccion-motor',
+    title: 'Extracción de motor',
+    image: '/images/desarmadomotor1.jpeg',
+    category: 'Motores',
+    description: 'Retiro del motor con grúa para repararlo en banco con todas las herramientas.',
+  },
+  {
+    id: 'culata-bloque',
+    title: 'Culata y bloque terminados',
     image: '/images/retificion2.jpeg',
     category: 'Rectificación',
-description: 'Rectificación de cigüeñal y componentes críticos: mecanizado de muñequillas, ajuste de rodamientos y balanceo preciso.',
-    order: 2.5,
-    active: true,
+    description: 'Culata y bloque rectificados, limpios y listos para el armado del motor.',
   },
   {
-    id: 'gallery-3',
-    title: 'Motor 2',
+    id: 'cilindros-pistones',
+    title: 'Cilindros y pistones',
     image: '/images/motor2.jpeg',
     category: 'Motores',
-description: 'Reconstrucción de motor gasolina: overhaul completo, reemplazo de anillos, válvulas y juntas, seguido de pruebas de rendimiento.',
-    order: 3,
-    active: true,
+    description: 'Revisión de cilindros y pistones durante el overhaul del motor.',
   },
   {
-    id: 'gallery-4',
-    title: 'Fabricación 1',
+    id: 'bujes-roscados',
+    title: 'Bujes roscados a medida',
     image: '/images/fabricacion1.jpg',
     category: 'Fabricación',
-description: 'Fabricación de piezas a medida en torno CNC: mecanizado de componentes metálicos con tolerancias de 0.01mm para aplicaciones industriales.',
-    order: 4,
-    active: true,
+    description:
+      'Piezas torneadas con rosca interna, fabricadas desde cero según la muestra del cliente.',
   },
   {
-    id: 'gallery-5',
-    title: 'Fabricación 2',
+    id: 'engranajes-ejes',
+    title: 'Engranajes y ejes',
     image: '/images/fabricacion2.jpg',
     category: 'Fabricación',
-description: 'Mecanizado especializado de piezas complejas: fresado, taladrado y acabado superficial con equipos de última generación.',
-    order: 5,
-    active: true,
+    description: 'Fabricación y recuperación de engranajes y ejes para maquinaria y transmisiones.',
   },
-  // {
-  //   id: 'gallery-6',
-  //   title: 'Soldadura TIG',
-  //   image: '/images/gallery/tig-welding-1.jpg',
-  //   category: 'Soldadura',
-  //   description: 'Soldadura TIG técnica para reparaciones y fabricación de componentes metálicos.',
-  //   order: 6,
-  //   active: true,
-  // },
   {
-    id: 'gallery-7',
-    title: 'Instalaciones 1',
+    id: 'cambio-radiador',
+    title: 'Cambio de radiador',
     image: '/images/mecanicageneral1.jpeg',
-    category: 'Instalaciones',
-description: 'Taller principal con 4 puestos de trabajo: área de diagnóstico, banco de pruebas, zona de desarmado y sección de rearmado de motores.',
-    order: 7,
-    active: true,
+    category: 'Mecánica general',
+    description: 'Reemplazo de radiador y revisión completa del sistema de enfriamiento.',
   },
   {
-    id: 'gallery-8',
-    title: 'Instalaciones 2',
+    id: 'aire-acondicionado',
+    title: 'Servicio de aire acondicionado',
     image: '/images/mecanicageneral2.jpeg',
-    category: 'Instalaciones',
-description: 'Área de mecánica general: equipamiento completo para diagnóstico de fallas, reparación de sistemas y mantenimiento preventivo de vehículos.',
-    order: 8,
-    active: true,
+    category: 'Mecánica general',
+    description: 'Diagnóstico de presiones y carga de gas del aire acondicionado.',
   },
 ];
 
-export const categories = ['Todos', 'Motores', 'Rectificación', /* 'Soldadura', */ 'Fabricación', 'Instalaciones'];
+export const categories = ['Todos', 'Motores', 'Rectificación', 'Fabricación', 'Mecánica general'];

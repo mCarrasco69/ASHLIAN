@@ -1,210 +1,251 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { X, ZoomIn, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useCallback, useEffect, useState } from 'react';
+import { motion, AnimatePresence, type PanInfo } from 'framer-motion';
+import { X, ChevronLeft, ChevronRight, Expand, ArrowRight } from 'lucide-react';
 import { galleryData, categories } from '@/data/galeria';
+import { cn } from '@/lib/utils';
 
 export default function Galeria() {
-  const [selectedImage, setSelectedImage] = useState<(typeof galleryData)[0] | null>(null);
   const [selectedCategory, setSelectedCategory] = useState('Todos');
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
-  const filteredImages = selectedCategory === 'Todos'
-    ? galleryData
-    : galleryData.filter(item => item.category === selectedCategory);
+  const filtered =
+    selectedCategory === 'Todos'
+      ? galleryData
+      : galleryData.filter((item) => item.category === selectedCategory);
 
-  const currentIndex = selectedImage ? filteredImages.findIndex(item => item.id === selectedImage.id) : -1;
+  const current = openIndex !== null ? filtered[openIndex] : null;
 
-  const goToPrevious = () => {
-    if (currentIndex > 0) {
-      setSelectedImage(filteredImages[currentIndex - 1]);
-    } else {
-      setSelectedImage(filteredImages[filteredImages.length - 1]);
-    }
-  };
+  const close = useCallback(() => setOpenIndex(null), []);
+  const go = useCallback(
+    (step: number) =>
+      setOpenIndex((i) => (i === null ? i : (i + step + filtered.length) % filtered.length)),
+    [filtered.length]
+  );
 
-  const goToNext = () => {
-    if (currentIndex < filteredImages.length - 1) {
-      setSelectedImage(filteredImages[currentIndex + 1]);
-    } else {
-      setSelectedImage(filteredImages[0]);
-    }
+  // Teclado y bloqueo de scroll mientras el visor está abierto
+  useEffect(() => {
+    if (openIndex === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowRight') go(1);
+      if (e.key === 'ArrowLeft') go(-1);
+    };
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [openIndex, close, go]);
+
+  const onSwipe = (_: unknown, info: PanInfo) => {
+    if (info.offset.x < -60) go(1);
+    else if (info.offset.x > 60) go(-1);
   };
 
   return (
     <section id="gallery" className="py-20 bg-primary-dark relative overflow-hidden">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 opacity-5">
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-          }}
-        />
-      </div>
-
-      {/* Decorative Elements */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-secondary/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-white/5 rounded-full blur-3xl" />
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-12"
-        >
+        {/* Encabezado */}
+        <div className="text-center mb-10">
           <h2 className="text-4xl md:text-5xl font-black text-white mb-4">Galería de Trabajos</h2>
           <p className="text-lg text-gray-300 max-w-3xl mx-auto">
-            Conoce nuestros proyectos y la calidad de nuestro trabajo
+            Trabajos reales hechos en nuestro taller
           </p>
-        </motion.div>
+        </div>
 
-        {/* Category Filters */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="flex flex-wrap justify-center gap-3 mb-12"
+        {/* Filtros */}
+        <div
+          className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10"
+          role="group"
+          aria-label="Filtrar por categoría"
         >
           {categories.map((category) => (
             <button
               key={category}
+              type="button"
               onClick={() => setSelectedCategory(category)}
-              className={`px-6 py-2 rounded-full font-semibold transition-all duration-300 ${
+              aria-pressed={selectedCategory === category}
+              className={cn(
+                'px-5 py-2 rounded-full text-sm sm:text-base font-semibold transition-colors',
+                'focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary',
                 selectedCategory === category
                   ? 'bg-secondary text-white shadow-lg'
-                  : 'bg-white/10 text-white border border-white/20 hover:border-white/40'
-              }`}
+                  : 'bg-white/10 text-white border border-white/20 hover:border-white/50'
+              )}
             >
               {category}
             </button>
           ))}
-        </motion.div>
+        </div>
 
-        {/* Gallery Grid */}
-        <motion.div
+        {/* Mosaico */}
+        <motion.ul
           layout
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 max-w-7xl mx-auto"
+          className="grid grid-cols-2 lg:grid-cols-4 auto-rows-[150px] sm:auto-rows-[200px] lg:auto-rows-[210px] gap-3 sm:gap-4 max-w-7xl mx-auto"
         >
-          <AnimatePresence>
-            {filteredImages.map((item, index) => (
-              <motion.div
-                key={item.id}
-                layout
-                initial={{ opacity: 0, scale: 0.9, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.3, delay: index * 0.1 }}
-                whileHover={{ scale: 1.05, y: -5 }}
-                className="group relative aspect-square bg-white/10 backdrop-blur-sm rounded-2xl overflow-hidden cursor-pointer border border-white/20 hover:border-white/40 hover:shadow-xl transition-all duration-300 max-w-full"
-                onClick={() => setSelectedImage(item)}
-              >
-                {/* Image */}
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover"
-                  style={{ aspectRatio: '1/1' }}
-                  onError={(e) => {
-                    e.currentTarget.style.display = 'none';
-                  }}
-                />
-
-                {/* Content Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
-                  <p className="text-white text-sm leading-relaxed">{item.description}</p>
-                  <div className="mt-3 flex items-center gap-2 text-white">
-                    <ZoomIn className="w-5 h-5" />
-                    <span className="text-sm font-semibold">Ver más</span>
-                  </div>
-                </div>
-
-                {/* Category Badge */}
-                <div className="absolute top-4 right-4 bg-secondary/90 text-white px-3 py-1 rounded-full text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  {item.category}
-                </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
-
-        {/* Lightbox */}
-        <AnimatePresence>
-          {selectedImage && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 md:p-8"
-              onClick={() => setSelectedImage(null)}
-            >
-              <motion.div
-                initial={{ scale: 0.95, opacity: 0, y: 20 }}
-                animate={{ scale: 1, opacity: 1, y: 0 }}
-                exit={{ scale: 0.95, opacity: 0, y: 20 }}
-                transition={{ duration: 0.3, ease: "easeOut" }}
-                className="relative w-full max-w-6xl bg-white rounded-2xl shadow-2xl overflow-hidden"
-                onClick={(e) => e.stopPropagation()}
-              >
-                {/* Close Button */}
-                <button
-                  onClick={() => setSelectedImage(null)}
-                  className="absolute top-4 right-4 z-10 bg-black/50 hover:bg-black/70 text-white p-2 rounded-full transition-all duration-300"
+          <AnimatePresence mode="popLayout">
+            {filtered.map((item, index) => {
+              const featured = index === 0 && filtered.length > 4;
+              return (
+                <motion.li
+                  key={item.id}
+                  layout
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.25 }}
+                  className={cn(featured && 'col-span-2 row-span-2')}
                 >
-                  <X className="w-6 h-6" />
-                </button>
-
-                {/* Navigation Buttons */}
-                <button
-                  onClick={goToPrevious}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 z-10 bg-black/50 hover:bg-black/70 text-white p-3 rounded-full transition-all duration-300 hover:scale-110"
-                >
-                  <ChevronLeft className="w-6 h-6" />
-                </button>
-                <button
-                  onClick={goToNext}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 z-10 bg-black/50 hover:bg-black/70 text-white p-3 rounded-full transition-all duration-300 hover:scale-110"
-                >
-                  <ChevronRight className="w-6 h-6" />
-                </button>
-
-                {/* Content Container - Horizontal Layout */}
-                <div className="flex flex-col md:flex-row h-full max-h-[90vh]">
-                  {/* Left Side - Image (60% on desktop) */}
-                  <div className="w-full md:w-[60%] bg-gray-100 flex items-center justify-center p-6 md:p-8 overflow-hidden">
-                    <div className="w-full h-[300px] md:h-[500px] flex items-center justify-center">
-                      <img
-                        src={selectedImage.image}
-                        alt={selectedImage.title}
-                        className="max-w-full max-h-full object-contain rounded-lg"
-                        onError={(e) => {
-                          e.currentTarget.style.display = 'none';
-                        }}
-                      />
+                  <button
+                    type="button"
+                    onClick={() => setOpenIndex(index)}
+                    className="group relative block w-full h-full overflow-hidden rounded-2xl border border-white/10 bg-white/5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                    aria-label={`Ver foto: ${item.title}`}
+                  >
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-primary-950/90 via-primary-950/20 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4">
+                      <span className="inline-block mb-1 rounded-full bg-secondary px-2 py-0.5 text-[10px] sm:text-xs font-bold text-white">
+                        {item.category}
+                      </span>
+                      <p
+                        className={cn(
+                          'font-black text-white leading-tight',
+                          featured ? 'text-lg sm:text-2xl' : 'text-sm sm:text-base'
+                        )}
+                      >
+                        {item.title}
+                      </p>
                     </div>
-                  </div>
+                    <span className="absolute top-3 right-3 rounded-full bg-black/40 p-2 text-white opacity-0 transition-opacity group-hover:opacity-100">
+                      <Expand className="w-4 h-4" />
+                    </span>
+                  </button>
+                </motion.li>
+              );
+            })}
+          </AnimatePresence>
+        </motion.ul>
 
-                  {/* Right Side - Information (40% on desktop) */}
-                  <div className="w-full md:w-[40%] bg-white p-6 md:p-8 flex flex-col justify-center">
-                    {/* Title */}
-                    <h3 className="text-secondary font-black text-2xl md:text-3xl mb-4">
-                      {selectedImage.category}
-                    </h3>
-                    {/* Description */}
-                    <p className="text-gray-600 text-lg leading-relaxed">
-                      {selectedImage.description}
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
+        {/* Llamada a la acción */}
+        <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5 text-center">
+          <p className="text-white text-lg font-semibold">¿Tienes un trabajo parecido?</p>
+          <a
+            href="#cotizar"
+            className="group inline-flex items-center gap-2 rounded-full bg-secondary hover:bg-secondary-dark px-6 py-3 font-bold text-white transition-colors"
+          >
+            Cotízalo
+            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+          </a>
+        </div>
       </div>
+
+      {/* Visor */}
+      <AnimatePresence>
+        {current && openIndex !== null && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={current.title}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-[70] bg-primary-950/95 backdrop-blur-sm flex flex-col"
+            onClick={close}
+          >
+            {/* Barra superior */}
+            <div
+              className="flex items-center justify-between px-4 py-3 text-white"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <span className="text-sm font-semibold text-white/70">
+                {openIndex + 1} de {filtered.length}
+              </span>
+              <button
+                type="button"
+                onClick={close}
+                aria-label="Cerrar"
+                className="rounded-full bg-white/10 p-2 hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+              >
+                <X className="w-6 h-6" />
+              </button>
+            </div>
+
+            {/* Imagen */}
+            <div className="relative flex-1 min-h-0 flex items-center justify-center px-4 sm:px-16">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.img
+                  key={current.id}
+                  src={current.image}
+                  alt={current.title}
+                  initial={{ opacity: 0, scale: 0.98 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  drag="x"
+                  dragConstraints={{ left: 0, right: 0 }}
+                  dragElastic={0.3}
+                  onDragEnd={onSwipe}
+                  onClick={(e) => e.stopPropagation()}
+                  className="max-h-[calc(100dvh-13rem)] max-w-full w-auto h-auto rounded-xl object-contain shadow-2xl cursor-grab active:cursor-grabbing select-none"
+                  draggable={false}
+                />
+              </AnimatePresence>
+
+              {filtered.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      go(-1);
+                    }}
+                    aria-label="Foto anterior"
+                    className="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/10 p-3 text-white hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                  >
+                    <ChevronLeft className="w-6 h-6" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      go(1);
+                    }}
+                    aria-label="Foto siguiente"
+                    className="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/10 p-3 text-white hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                  >
+                    <ChevronRight className="w-6 h-6" />
+                  </button>
+                </>
+              )}
+            </div>
+
+            {/* Descripción */}
+            <div
+              className="mx-auto w-full max-w-3xl px-4 py-5 text-center text-white"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <span className="inline-block mb-2 rounded-full bg-secondary px-3 py-0.5 text-xs font-bold">
+                {current.category}
+              </span>
+              <h3 className="text-xl sm:text-2xl font-black mb-1">{current.title}</h3>
+              <p className="text-white/75">{current.description}</p>
+              <p className="sm:hidden mt-3 text-xs text-white/50">Desliza para ver más fotos</p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
