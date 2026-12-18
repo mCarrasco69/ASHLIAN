@@ -76,7 +76,7 @@ export default function Header() {
     window.setTimeout(() => scrollToSection(href), 50);
   };
 
-  // Fondo sólido al hacer scroll o con el menú abierto
+  // Fondo azul sólido al hacer scroll o con el menú abierto (la altura nunca cambia)
   const solid = isScrolled || menuOpen;
 
   return (
@@ -84,17 +84,12 @@ export default function Header() {
       className={cn(
         'fixed inset-x-0 top-0 z-50 transition-all duration-300',
         solid
-          ? 'bg-white/95 backdrop-blur-md shadow-[0_4px_20px_rgba(33,45,87,0.08)]'
-          : 'bg-gradient-to-b from-primary-950/60 to-transparent'
+          ? 'bg-primary shadow-[0_6px_24px_rgba(11,14,26,0.35)]'
+          : 'bg-gradient-to-b from-primary-deep/70 to-transparent'
       )}
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div
-          className={cn(
-            'flex items-center justify-between transition-all duration-300',
-            isScrolled ? 'h-16' : 'h-16 md:h-20'
-          )}
-        >
+        <div className={cn('flex items-center justify-between h-16 md:h-[72px]')}>
           {/* Logo */}
           <a
             href="#hero"
@@ -103,19 +98,14 @@ export default function Header() {
             aria-label="ASHLIAN, ir al inicio"
           >
             <img
-              src={
-                solid ? '/logos/ASHLIAN_Simplificado 02.png' : '/logos/ASHLIAN_Simplificado 03.png'
-              }
+              src="/logos/ASHLIAN_Simplificado 03.png"
               alt="ASHLIAN"
               className="h-11 w-auto md:hidden"
             />
             <img
-              src={solid ? '/logos/ASHLIAN_Full Color.png' : '/logos/ASHLIAN_Blanco Naranja.png'}
+              src="/logos/ASHLIAN_Blanco Naranja.png"
               alt="ASHLIAN Centro Mecánico Industrial"
-              className={cn(
-                'hidden md:block w-auto transition-all duration-300',
-                isScrolled ? 'h-10' : 'h-12'
-              )}
+              className="hidden md:block h-11 w-auto"
             />
           </a>
 
@@ -133,13 +123,7 @@ export default function Header() {
                       className={cn(
                         'relative block px-3 py-2 rounded-lg font-semibold transition-colors',
                         'focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary',
-                        solid
-                          ? isActive
-                            ? 'text-secondary'
-                            : 'text-primary hover:text-secondary'
-                          : isActive
-                            ? 'text-white'
-                            : 'text-white/80 hover:text-white'
+                        isActive ? 'text-secondary' : 'text-white/85 hover:text-white'
                       )}
                     >
                       {item.name}
@@ -163,7 +147,7 @@ export default function Header() {
             className={cn(
               'md:hidden relative w-11 h-11 rounded-xl flex items-center justify-center transition-colors',
               'focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary',
-              solid ? 'text-primary hover:bg-primary/5' : 'text-white hover:bg-white/10'
+              'text-white hover:bg-white/10'
             )}
             onClick={() => setMenuOpen((open) => !open)}
             aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
@@ -196,7 +180,7 @@ export default function Header() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="md:hidden overflow-hidden bg-white border-t border-primary/10"
+            className="md:hidden overflow-hidden bg-primary border-t border-white/10"
           >
             <ul className="container mx-auto px-4 py-3">
               {NAV_ITEMS.map((item) => {
@@ -210,9 +194,7 @@ export default function Header() {
                       className={cn(
                         'flex items-center justify-between rounded-xl px-4 py-3.5 text-lg font-semibold transition-colors',
                         'focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary',
-                        isActive
-                          ? 'bg-secondary/10 text-secondary'
-                          : 'text-primary hover:bg-primary/5'
+                        isActive ? 'bg-white/10 text-secondary' : 'text-white hover:bg-white/5'
                       )}
                     >
                       {item.name}
@@ -233,7 +215,7 @@ export default function Header() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="md:hidden absolute inset-x-0 top-full h-screen bg-primary-950/40"
+            className="md:hidden absolute inset-x-0 top-full h-screen bg-primary-deep/60"
           />
         )}
       </AnimatePresence>

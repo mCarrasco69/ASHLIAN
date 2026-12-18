@@ -22,6 +22,7 @@ export default {
           950: '#0B0E1A',
           light: '#2A3A6F',
           dark: '#1A2244',
+          deep: '#161F3D', // pie de página y capas oscuras
         },
         secondary: {
           DEFAULT: '#EB602B',
@@ -37,8 +38,13 @@ export default {
           900: '#631407',
           950: '#320A04',
           light: '#F07A4D',
-          dark: '#C94D22',
+          dark: '#D4501F', // hover de botones naranjas
         },
+        // Sistema de color de marca (60-30-10)
+        surface: '#F4F6FA', // fondo de secciones claras alternas
+        ink: '#1A2238', // texto principal
+        muted: '#5B6478', // texto secundario
+        line: '#E3E7EF', // bordes
         neutral: {
           0: '#FFFFFF',
           50: '#F9FAFB',
