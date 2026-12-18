@@ -1,4 +1,13 @@
-import { Phone, Mail, MapPin, Clock, ChevronDown, ChevronUp } from 'lucide-react';
+import {
+  Phone,
+  Mail,
+  MapPin,
+  Clock,
+  ChevronDown,
+  ChevronUp,
+  Navigation,
+  ExternalLink,
+} from 'lucide-react';
 import { contactData } from '@/data/contacto';
 import { motion } from 'framer-motion';
 import { useState } from 'react';
@@ -159,27 +168,44 @@ export default function Contacto() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.5 }}
-            className="relative h-72 md:h-80"
+            className="rounded-2xl overflow-hidden border border-line shadow-lg bg-white"
           >
-            <a
-              href={contactData.location.mapUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="relative bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow h-full block"
-            >
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6268.123456789!2d-87.1969148!3d14.0981372!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f6fa38c052bf5cb:0x409e71ae053c1947!2sCentro+Mec%C3%A1nico+Industrial+ASHLIAN!5e0!3m2!1ses!4shn!4v1718892800000!5m2!1ses!4shn"
-                width="100%"
-                height="100%"
-                style={{ border: 0, height: '100%', pointerEvents: 'none' }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title="Ubicación en Google Maps - Centro Mecánico Industrial ASHLIAN"
-                className="w-full h-full"
-              />
-              <div className="absolute inset-0 bg-transparent cursor-pointer" />
-            </a>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-4 bg-primary text-white">
+              <div className="flex items-start gap-3">
+                <MapPin className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
+                <div className="leading-tight">
+                  <p className="font-bold">Centro Mecánico Industrial ASHLIAN</p>
+                  <p className="text-sm text-white/70">{contactData.address.fullAddress}</p>
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <a
+                  href={`https://www.google.com/maps/dir/?api=1&destination=${contactData.location.lat},${contactData.location.lng}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 rounded-lg bg-secondary hover:bg-secondary-dark px-4 py-2.5 text-sm font-bold transition-colors"
+                >
+                  <Navigation className="w-4 h-4" />
+                  Cómo llegar
+                </a>
+                <a
+                  href={contactData.location.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 rounded-lg border border-white/30 hover:bg-white/10 px-4 py-2.5 text-sm font-bold transition-colors"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  Abrir mapa
+                </a>
+              </div>
+            </div>
+            <iframe
+              src={`https://maps.google.com/maps?q=${contactData.location.lat},${contactData.location.lng}&z=16&hl=es&output=embed`}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="Ubicación en Google Maps - Centro Mecánico Industrial ASHLIAN"
+              className="block w-full h-[360px] sm:h-96 border-0"
+            />
           </motion.div>
 
           {/* FAQ Section */}
