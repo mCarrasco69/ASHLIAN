@@ -14,10 +14,10 @@ export default function BotonWhatsApp() {
   };
 
   return (
-    <div className="fixed bottom-8 right-8 z-[60]">
+    <div className="fixed bottom-5 right-5 md:bottom-8 md:right-8 z-[60]">
       {/* Panel de mensaje */}
       {isOpen && (
-        <div className="absolute bottom-20 right-0 w-80 bg-white rounded-2xl shadow-2xl p-4 mb-4 animate-in slide-in-from-right-4 duration-300">
+        <div className="absolute bottom-16 md:bottom-20 right-0 w-[calc(100vw-2.5rem)] max-w-80 bg-white rounded-2xl shadow-2xl p-4 mb-4 animate-in slide-in-from-right-4 duration-300">
           <div className="flex items-center justify-between mb-3">
             <h4 className="font-semibold text-gray-800">Escribe tu mensaje</h4>
             <button
@@ -48,7 +48,7 @@ export default function BotonWhatsApp() {
       <button
         onClick={() => setIsOpen(!isOpen)}
         aria-label="Contactar por WhatsApp"
-        className="w-16 h-16 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform duration-300"
+        className="w-14 h-14 md:w-16 md:h-16 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform duration-300"
       >
         {isOpen ? (
           <X className="w-8 h-8" />

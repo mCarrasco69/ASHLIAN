@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { NAVIGATION } from '@/lib/constants';
 import { useScroll } from '@/hooks/useScroll';
+import { MessageCircle } from 'lucide-react';
 
 export default function Header() {
   const isScrolled = useScroll();
@@ -10,7 +11,7 @@ export default function Header() {
   // Detectar sección activa al hacer scroll
   useEffect(() => {
     const handleScroll = () => {
-      const sections = [...NAVIGATION.map(item => item.href.replace('#', '')), 'contact'];
+      const sections = [...NAVIGATION.map((item) => item.href.replace('#', '')), 'contact'];
       const scrollPosition = window.scrollY + 100;
 
       for (const section of sections) {
@@ -33,9 +34,7 @@ export default function Header() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-white/95 backdrop-blur-sm shadow-md'
-          : 'bg-transparent'
+        isScrolled ? 'bg-white/95 backdrop-blur-sm shadow-md' : 'bg-transparent'
       }`}
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -45,13 +44,19 @@ export default function Header() {
             <a href="#" className="hover:opacity-80 transition-opacity">
               {/* Logo para móvil */}
               <img
-                src={isScrolled ? '/logos/ASHLIAN_Simplificado 02.png' : '/logos/ASHLIAN_Simplificado 03.png'}
+                src={
+                  isScrolled
+                    ? '/logos/ASHLIAN_Simplificado 02.png'
+                    : '/logos/ASHLIAN_Simplificado 03.png'
+                }
                 alt="ASHLIAN Logo"
                 className="h-12 md:hidden w-auto"
               />
               {/* Logo para escritorio */}
               <img
-                src={isScrolled ? '/logos/ASHLIAN_Full Color.png' : '/logos/ASHLIAN_Blanco Naranja.png'}
+                src={
+                  isScrolled ? '/logos/ASHLIAN_Full Color.png' : '/logos/ASHLIAN_Blanco Naranja.png'
+                }
                 alt="ASHLIAN Logo"
                 className="hidden md:block h-12 md:h-14 w-auto"
               />
@@ -72,7 +77,7 @@ export default function Header() {
                     const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
                     window.scrollTo({
                       top: offsetPosition,
-                      behavior: 'smooth'
+                      behavior: 'smooth',
                     });
                     setActiveSection(targetId);
                   }
@@ -87,9 +92,11 @@ export default function Header() {
                     } ${isScrolled ? 'hover:text-primary' : 'hover:text-white'} transition-colors font-semibold relative group`}
                   >
                     {item.name}
-                    <span className={`absolute bottom-0 left-0 w-full h-0.5 transform scale-x-0 transition-transform duration-300 group-hover:scale-x-100 ${
-                      isActive ? 'scale-x-100' : ''
-                    } ${!isScrolled ? 'bg-white group-hover:bg-white' : 'bg-primary'}`} />
+                    <span
+                      className={`absolute bottom-0 left-0 w-full h-0.5 transform scale-x-0 transition-transform duration-300 group-hover:scale-x-100 ${
+                        isActive ? 'scale-x-100' : ''
+                      } ${!isScrolled ? 'bg-white group-hover:bg-white' : 'bg-primary'}`}
+                    />
                   </a>
                 );
               })}
@@ -104,7 +111,7 @@ export default function Header() {
                     const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
                     window.scrollTo({
                       top: offsetPosition,
-                      behavior: 'smooth'
+                      behavior: 'smooth',
                     });
                     setActiveSection('contact');
                   }
@@ -114,39 +121,59 @@ export default function Header() {
                 } ${isScrolled ? 'hover:text-primary' : 'hover:text-white'} transition-colors font-semibold relative group`}
               >
                 Contacto
-                <span className={`absolute bottom-0 left-0 w-full h-0.5 transform scale-x-0 transition-transform duration-300 group-hover:scale-x-100 ${
-                  activeSection === 'contact' ? 'scale-x-100' : ''
-                } ${!isScrolled ? 'bg-white group-hover:bg-white' : 'bg-primary'}`} />
+                <span
+                  className={`absolute bottom-0 left-0 w-full h-0.5 transform scale-x-0 transition-transform duration-300 group-hover:scale-x-100 ${
+                    activeSection === 'contact' ? 'scale-x-100' : ''
+                  } ${!isScrolled ? 'bg-white group-hover:bg-white' : 'bg-primary'}`}
+                />
               </a>
             </nav>
+            <a
+              href="#cotizar"
+              onClick={() => setMobileMenuOpen(false)}
+              className="inline-flex items-center gap-2 rounded-full bg-secondary px-4 py-2 text-sm font-bold text-white shadow-md transition-colors hover:bg-secondary-dark lg:px-5"
+            >
+              <MessageCircle className="w-4 h-4" />
+              Cotizar
+            </a>
           </div>
 
-          {/* Botón de menú móvil */}
-          <button
-            className={`md:hidden p-2 rounded-md text-secondary hover:text-primary`}
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle menu"
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-menu"
-          >
-            <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              {mobileMenuOpen ? (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              ) : (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
-              )}
-            </svg>
-          </button>
+          {/* Botones móviles: Cotizar + menú */}
+          <div className="md:hidden flex items-center gap-2">
+            <a
+              href="#cotizar"
+              onClick={() => setMobileMenuOpen(false)}
+              className="inline-flex items-center gap-2 rounded-full bg-secondary px-4 py-2 text-sm font-bold text-white shadow-md transition-colors hover:bg-secondary-dark"
+            >
+              <MessageCircle className="w-4 h-4" />
+              Cotizar
+            </a>
+            <button
+              className={`md:hidden p-2 rounded-md text-secondary hover:text-primary`}
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label="Toggle menu"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-menu"
+            >
+              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                {mobileMenuOpen ? (
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M6 18L18 6M6 6l12 12"
+                  />
+                ) : (
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M4 6h16M4 12h16M4 18h16"
+                  />
+                )}
+              </svg>
+            </button>
+          </div>
         </div>
 
         {/* Menú móvil */}
@@ -170,7 +197,7 @@ export default function Header() {
                     const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
                     window.scrollTo({
                       top: offsetPosition,
-                      behavior: 'smooth'
+                      behavior: 'smooth',
                     });
                     setActiveSection(targetId);
                     setMobileMenuOpen(false);
@@ -203,7 +230,7 @@ export default function Header() {
                     const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
                     window.scrollTo({
                       top: offsetPosition,
-                      behavior: 'smooth'
+                      behavior: 'smooth',
                     });
                     setActiveSection('contact');
                   }
