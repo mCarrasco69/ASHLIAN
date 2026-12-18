@@ -1,29 +1,9 @@
-import { Target, Award, Heart, Lightbulb, Star } from 'lucide-react';
+import { useState } from 'react';
+import { Target, Award, Heart, ChevronDown } from 'lucide-react';
 import soladorImg from '@/assets/images/solador.png';
 
 export default function Nosotros() {
-  const values = [
-    {
-      icon: Target,
-      title: 'Precisión',
-      description: 'Cada motor tratado con exactitud milimétrica',
-    },
-    {
-      icon: Star,
-      title: 'Calidad',
-      description: 'Estándares premium en cada servicio',
-    },
-    {
-      icon: Heart,
-      title: 'Compromiso',
-      description: 'Satisfacción garantizada en cada proyecto',
-    },
-    {
-      icon: Lightbulb,
-      title: 'Innovación',
-      description: 'Tecnología de última generación',
-    },
-  ];
+  const [showMore, setShowMore] = useState(false);
 
   return (
     <section id="about" className="py-20 bg-primary text-white relative overflow-hidden">
@@ -54,17 +34,25 @@ export default function Nosotros() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
               <p className="text-gray-200 leading-relaxed text-lg">
-                Somos un centro técnico integral único en el mercado, nacido con el propósito de unificar la mecánica automotriz especializada y la ingeniería mecánica industrial bajo un mismo techo.
+                Somos un centro técnico integral nacido para unificar la mecánica automotriz especializada y la ingeniería mecánica industrial bajo un mismo techo.
               </p>
               <p className="text-gray-200 leading-relaxed text-lg">
-                Nos especializamos en ofrecer soluciones dobles en un solo lugar: desde el diagnóstico y la reparación completa de motores y vehículos, hasta el diseño, soldadura y fabricación a medida de piezas industriales en diversos materiales.
+                Desde el diagnóstico y la reparación completa de motores y vehículos, hasta el diseño, la soldadura y la fabricación a medida de piezas industriales: todo en un solo lugar.
               </p>
-              <p className="text-gray-200 leading-relaxed text-lg">
-                Nos esforzamos por brindar a conductores particulares y empresas un servicio técnico de excelencia, donde la precisión de la manufactura industrial y el cuidado automotriz se unen para ahorrarle tiempo, garantizar su seguridad y optimizar el rendimiento de sus equipos e inversiones.
-              </p>
-              <p className="text-gray-200 leading-relaxed text-lg">
-                Somos especialistas en reparación, rectificación y overhaul de motores, brindando una solución completa y garantizada para nuestros clientes.
-              </p>
+              {showMore && (
+                <p className="text-gray-200 leading-relaxed text-lg">
+                  Brindamos a conductores particulares y empresas un servicio técnico de excelencia, donde la precisión de la manufactura industrial y el cuidado automotriz se unen para ahorrarle tiempo, garantizar su seguridad y optimizar el rendimiento de sus equipos e inversiones.
+                </p>
+              )}
+              <button
+                type="button"
+                onClick={() => setShowMore((v) => !v)}
+                aria-expanded={showMore}
+                className="inline-flex items-center gap-2 font-bold text-secondary hover:text-secondary-light transition-colors"
+              >
+                {showMore ? 'Leer menos' : 'Leer más'}
+                <ChevronDown className={`w-4 h-4 transition-transform ${showMore ? 'rotate-180' : ''}`} />
+              </button>
             </div>
 
             <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
@@ -117,27 +105,8 @@ export default function Nosotros() {
           </div>
         </div>
 
-        {/* SECCIÓN 3: Nuestros Valores */}
-        <div className="mb-20">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-black mb-4">Nuestros Valores</h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {values.map((value, index) => (
-              <div key={index} className="bg-white/10 backdrop-blur-sm rounded-xl p-6 text-center border border-white/20 hover:border-white/40 transition-all duration-300">
-                <div className="w-12 h-12 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <value.icon className="w-6 h-6 text-secondary" />
-                </div>
-                <h4 className="font-black mb-2">{value.title}</h4>
-                <p className="text-gray-300 text-sm">{value.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* SECCIÓN 4: Origen del Nombre */}
-        <div className="mb-20">
+        {/* SECCIÓN 3: Origen del Nombre */}
+        <div>
           <div className="bg-gradient-to-br from-secondary/20 to-primary/20 backdrop-blur-sm rounded-2xl p-8 md:p-12 border border-white/20">
             <div className="max-w-5xl mx-auto">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -148,7 +117,7 @@ export default function Nosotros() {
                     <h3 className="text-3xl font-black">Origen del Nombre</h3>
                   </div>
                   <p className="text-gray-200 text-lg leading-relaxed mb-6">
-                    ASHLIAN nace de la unión de los nombres de nuestros tres hijos, Ashley ,Liam ,Angel representando la visión familiar, el compromiso y los valores que dieron origen al taller.
+                    ASHLIAN nace de la unión de los nombres de nuestros tres hijos, Ashley, Liam y Angel, representando la visión familiar, el compromiso y los valores que dieron origen al taller.
                   </p>
                   <div className="flex flex-col items-center justify-center gap-2 md:gap-4 text-gray-300">
                     <div className="flex flex-wrap items-center justify-center gap-2 md:gap-4">

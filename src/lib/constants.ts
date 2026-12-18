@@ -26,8 +26,8 @@ export const SERVICES = servicesData
 // Navigation - Static configuration
 export const NAVIGATION = [
   { name: 'Inicio', href: '#hero' },
-  { name: 'Proceso', href: '#process' },
   { name: 'Servicios', href: '#services' },
+  { name: 'Proceso', href: '#process' },
   { name: 'Nosotros', href: '#about' },
   { name: 'Galería', href: '#gallery' },
 ] as const;

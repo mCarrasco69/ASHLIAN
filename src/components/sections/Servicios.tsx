@@ -1,205 +1,239 @@
+import { useState } from 'react';
 import {
   Wrench,
   Settings,
   Cog,
+  Car,
   Flame,
   Factory,
   Grid3X3,
-  WrenchIcon,
-  Hammer,
+  HardHat,
+  Ruler,
+  ArrowRight,
+  ShieldCheck,
+  type LucideIcon,
 } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { contactData } from '@/data/contacto';
-import { motion } from 'framer-motion';
+import { cn } from '@/lib/utils';
 
 interface ServiceCard {
-  icon: React.ReactNode;
+  icon: LucideIcon;
   title: string;
   description: string;
   features: string[];
 }
 
-export default function Servicios() {
-  const services: ServiceCard[] = [
-    // {
-    //   icon: <Wrench className="w-12 h-12" />,
-    //   title: 'Reparación de Motores',
-    //   description: 'Diagnóstico y reparación especializada con equipos de última generación.',
-    //   features: ['Diagnóstico computarizado', 'Reparación completa', 'Garantía 12 meses'],
-    // },
-    // {
-    //   icon: <Settings className="w-12 h-12" />,
-    //   title: 'Rectificación',
-    //   description: 'Rectificación precisa de bloques y cabezas con maquinaria CNC.',
-    //   features: ['Bloques y cabezas', 'Tolerancias exactas', 'Maquinaria de precisión'],
-    // },
-    // {
-    //   icon: <Car className="w-12 h-12" />,
-    //   title: 'Overhaul',
-    //   description: 'Reconstrucción completa de vehículos con certificación de calidad.',
-    //   features: ['Reconstrucción total', 'Certificación ISO', 'Actualización de partes'],
-    // },
+type Category = 'automotriz' | 'industrial';
+
+const categories: { id: Category; label: string; summary: string }[] = [
+  {
+    id: 'automotriz',
+    label: 'Automotriz',
+    summary: 'Motores y vehículos livianos y pesados, de gasolina y diésel.',
+  },
+  {
+    id: 'industrial',
+    label: 'Industrial',
+    summary: 'Maquinado, soldadura y fabricación de piezas a medida.',
+  },
+];
+
+const services: Record<Category, ServiceCard[]> = {
+  automotriz: [
     {
-      icon: <Cog className="w-12 h-12" />,
+      icon: Wrench,
+      title: 'Reparación de Motores',
+      description:
+        'Diagnóstico y reparación completa de motores de gasolina y diésel.',
+      features: ['Diagnóstico computarizado', 'Reparación completa', 'Garantía extendida'],
+    },
+    {
+      icon: Settings,
+      title: 'Rectificación de Motores',
+      description: 'Rectificación de bloques, culatas y cigüeñales con maquinaria de precisión.',
+      features: ['Bloques y culatas', 'Cigüeñales', 'Tolerancias críticas'],
+    },
+    {
+      icon: Cog,
+      title: 'Overhaul de Vehículos',
+      description: 'Overhaul completo de vehículos pesados y ligeros para alargar la vida del motor.',
+      features: ['Vehículos pesados', 'Vehículos ligeros', 'Mantenimiento preventivo'],
+    },
+    {
+      icon: Car,
       title: 'Mecánica Especializada',
-      description: 'Servicios de mecánica general y especializada para todo tipo de vehículos.',
+      description: 'Mecánica general y especializada para todo tipo de vehículos.',
       features: ['Todas las marcas', 'Mantenimiento preventivo', 'Diagnóstico experto'],
     },
+  ],
+  industrial: [
     {
-      icon: <Flame className="w-12 h-12" />,
+      icon: Flame,
       title: 'Soldadura Técnica',
       description:
-        'Soldadura especializada con equipos de alta precisión para aplicaciones críticas.',
-      features: ['TIG/MIG', 'Materiales diversos', 'Soldadores certificados'],
+        'Procesos TIG, MIG y eléctrica para estructuras de alta resistencia y recuperación de piezas.',
+      features: ['TIG / MIG / Eléctrica', 'Acero inoxidable', 'Recuperación de piezas'],
     },
     {
-      icon: <Factory className="w-12 h-12" />,
-      title: 'Fabricación Industrial',
-      description: 'Fabricación de piezas industriales a medida con maquinaria CNC.',
-      features: ['Maquinaria CNC', 'Prototipos rápidos', 'Producción en serie'],
+      icon: Factory,
+      title: 'Fabricación de Piezas',
+      description: 'Piezas industriales a medida, desde prototipos hasta producción en serie.',
+      features: ['Maquinaria CNC', 'Ingeniería inversa', 'Producción en serie'],
     },
     {
-      icon: <Settings className="w-12 h-12" />,
+      icon: Settings,
       title: 'Tornería',
-      description:
-        'Maquinado de ejes, roscas especiales y componentes circulares con acabado de espejo.',
+      description: 'Maquinado de ejes, roscas especiales y componentes circulares.',
       features: ['Roscas milimétricas', 'Acoplamientos', 'Componentes circulares'],
     },
     {
-      icon: <Grid3X3 className="w-12 h-12" />,
+      icon: Grid3X3,
       title: 'Fresado',
-      description:
-        'Tallado de engranajes, chaveteros y superficies planas complejas en diversos materiales.',
+      description: 'Engranajes, chaveteros y superficies planas complejas en diversos materiales.',
       features: ['Engranajes rectos', 'Superficies 3D', 'Chaveteros'],
     },
     {
-      icon: <Wrench className="w-12 h-12" />,
-      title: 'Soldadura',
-      description:
-        'Procesos TIG, MIG y Eléctrica para estructuras de alta resistencia y acero inoxidable.',
-      features: ['Alta presión', 'Recuperación piezas', 'Acero inoxidable'],
-    },
-    {
-      icon: <WrenchIcon className="w-12 h-12" />,
+      icon: HardHat,
       title: 'Mantenimiento Industrial',
-      description:
-        'Mantenimiento preventivo y correctivo de líneas de producción y maquinaria pesada.',
+      description: 'Mantenimiento preventivo y correctivo de líneas de producción y maquinaria pesada.',
       features: ['Diagnóstico técnico', 'Ajuste de precisión', 'Líneas de producción'],
     },
     {
-      icon: <Cog className="w-12 h-12" />,
-      title: 'Fabricación de Piezas',
-      description:
-        'Fabricación de piezas industriales desde cero con maquinaria CNC de alta precisión.',
-      features: ['Maquinaria CNC', 'Piezas a medida', 'Ingeniería inversa'],
-    },
-    {
-      icon: <Hammer className="w-12 h-12" />,
+      icon: Ruler,
       title: 'Ingeniería Mecánica',
-      description:
-        'Soluciones de ingeniería para proyectos industriales complejos y especializados.',
+      description: 'Soluciones de ingeniería para proyectos industriales complejos.',
       features: ['Diseño técnico', 'Consultoría', 'Proyectos llave en mano'],
     },
-  ];
+  ],
+};
+
+const whatsappLink = (title: string) =>
+  `https://wa.me/${contactData.whatsapp}?text=${encodeURIComponent(
+    `Hola, quiero cotizar el servicio de: ${title}`
+  )}`;
+
+export default function Servicios() {
+  const [active, setActive] = useState<Category>('automotriz');
+  const current = services[active];
 
   return (
-    <section id="services" className="py-20 bg-white relative overflow-hidden">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 opacity-5">
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23212D57' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-          }}
-        />
-      </div>
-
+    <section id="services" className="py-20 bg-neutral-50 relative overflow-hidden">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-10">
           <h2 className="text-4xl md:text-5xl font-black text-primary mb-4">Nuestros Servicios</h2>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            Soluciones integrales automotrices e industriales con tecnología de punta y personal
-            certificado
+            Mecánica automotriz e ingeniería industrial en un solo lugar
           </p>
         </div>
 
-        {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((service, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="group bg-gradient-to-br from-primary to-primary-dark rounded-2xl p-8 text-white hover:shadow-2xl transition-all duration-300 border-4 border-transparent hover:border-secondary flex flex-col"
-            >
-              {/* Icon Container */}
-              <div className="w-16 h-16 bg-secondary/20 rounded-xl flex items-center justify-center mb-6 group-hover:bg-secondary/30 transition-colors">
-                <div className="text-secondary">{service.icon}</div>
-              </div>
-
-              {/* Content */}
-              <h3 className="text-2xl font-black mb-4">{service.title}</h3>
-              <p className="text-gray-200 mb-6 leading-relaxed">{service.description}</p>
-
-              {/* Features */}
-              <ul className="space-y-3 mb-8 flex-grow">
-                {service.features.map((feature, idx) => (
-                  <li key={idx} className="flex items-center gap-3 text-sm">
-                    <div className="w-2 h-2 bg-secondary rounded-full flex-shrink-0" />
-                    <span className="text-gray-300">{feature}</span>
-                  </li>
-                ))}
-              </ul>
-
-              {/* CTA */}
-              <a
-                href={`https://wa.me/${contactData.whatsapp}?text=${encodeURIComponent(`Hola, estoy interesado en obtener más información sobre el servicio de: ${service.title}`)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full bg-secondary hover:bg-secondary-dark text-white font-bold py-4 px-6 rounded-xl transition-all duration-300 hover:scale-105 active:scale-95 text-center"
+        {/* Tabs */}
+        <div className="flex justify-center mb-4">
+          <div
+            role="tablist"
+            aria-label="Categorías de servicios"
+            className="inline-flex rounded-full bg-white p-1.5 shadow-sm border border-primary/10"
+          >
+            {categories.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                role="tab"
+                aria-selected={active === cat.id}
+                onClick={() => setActive(cat.id)}
+                className={cn(
+                  'relative px-6 sm:px-8 py-2.5 rounded-full font-bold transition-colors',
+                  active === cat.id ? 'text-white' : 'text-primary hover:text-secondary'
+                )}
               >
-                Más Información
-              </a>
-            </motion.div>
-          ))}
+                {active === cat.id && (
+                  <motion.span
+                    layoutId="services-tab"
+                    className="absolute inset-0 bg-secondary rounded-full"
+                    transition={{ type: 'spring', bounce: 0.2, duration: 0.5 }}
+                  />
+                )}
+                <span className="relative">{cat.label}</span>
+              </button>
+            ))}
+          </div>
         </div>
+        <p className="text-center text-gray-500 text-sm mb-10">
+          {categories.find((c) => c.id === active)?.summary}
+        </p>
+
+        {/* Services Grid */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={active}
+            role="tabpanel"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -16 }}
+            transition={{ duration: 0.25 }}
+            className={cn(
+              'grid grid-cols-1 sm:grid-cols-2 gap-6',
+              current.length % 3 === 0 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'
+            )}
+          >
+            {current.map(({ icon: Icon, title, description, features }) => (
+              <article
+                key={title}
+                className="group bg-white rounded-2xl p-6 border border-primary/10 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-secondary/40 transition-all duration-300 flex flex-col"
+              >
+                <div className="w-14 h-14 rounded-xl bg-primary flex items-center justify-center mb-5 group-hover:bg-secondary transition-colors duration-300">
+                  <Icon className="w-7 h-7 text-white" />
+                </div>
+                <h3 className="text-xl font-black text-primary mb-2">{title}</h3>
+                <p className="text-gray-600 text-sm leading-relaxed mb-4">{description}</p>
+                <ul className="flex flex-wrap gap-2 mb-6 flex-grow content-start">
+                  {features.map((feature) => (
+                    <li
+                      key={feature}
+                      className="text-xs font-semibold text-primary bg-primary/5 rounded-full px-3 py-1"
+                    >
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href={whatsappLink(title)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 font-bold text-secondary hover:text-secondary-dark"
+                >
+                  Cotizar
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </a>
+              </article>
+            ))}
+          </motion.div>
+        </AnimatePresence>
 
         {/* Garantía */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="mt-16 bg-gradient-to-r from-secondary to-secondary-dark rounded-2xl p-8 md:p-12 text-white"
-        >
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        <div className="mt-14 bg-gradient-to-r from-secondary to-secondary-dark rounded-2xl p-6 md:p-8 text-white flex flex-col md:flex-row items-center gap-6 md:gap-10">
+          <div className="flex items-center gap-4">
+            <ShieldCheck className="w-14 h-14 flex-shrink-0" />
             <div>
-              <h3 className="text-3xl font-black mb-4">Garantía Extendida</h3>
-              <p className="text-gray-200 mb-6">
-                Todos nuestros servicios incluyen garantía de meses. Estamos tan seguros de nuestro
-                trabajo que ofrecemos la mejor garantía del mercado.
-              </p>
-              <ul className="space-y-2">
-                <li className="flex items-center gap-2">
-                  <span className="text-white">✓</span>
-                  <span>Garantía de 6 meses</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="text-white">✓</span>
-                  <span>Cobertura total</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="text-white">✓</span>
-                  <span>Soporte técnico incluido</span>
-                </li>
-              </ul>
-            </div>
-            <div className="text-center">
-              <div className="text-8xl font-black text-white mb-2">6</div>
-              <div className="text-xl font-semibold">Meses de Garantía</div>
+              <div className="text-5xl font-black leading-none">6</div>
+              <div className="font-semibold">meses de garantía</div>
             </div>
           </div>
-        </motion.div>
+          <div className="hidden md:block w-px self-stretch bg-white/30" />
+          <p className="text-white/90 text-center md:text-left flex-1">
+            Todos nuestros servicios incluyen garantía, cobertura total y soporte técnico. Estamos
+            tan seguros de nuestro trabajo que lo respaldamos por escrito.
+          </p>
+          <a
+            href={`https://wa.me/${contactData.whatsapp}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-white text-secondary font-bold px-6 py-3 rounded-xl hover:bg-primary hover:text-white transition-colors whitespace-nowrap"
+          >
+            Solicitar cotización
+          </a>
+        </div>
       </div>
     </section>
   );

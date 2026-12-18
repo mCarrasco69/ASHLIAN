@@ -1,7 +1,6 @@
 import { lazy, Suspense } from 'react';
 import Layout from '@/components/layout/Layout';
 import Inicio from '@/components/sections/Inicio';
-import PrincipalServices from '@/components/sections/PrincipalServices';
 import PorQueElegirnos from '@/components/sections/PorQueElegirnos';
 import Nosotros from '@/components/sections/Nosotros';
 import Proceso from '@/components/sections/Proceso';
@@ -13,9 +12,8 @@ function App() {
   return (
     <Layout>
       <Inicio />
-      <PrincipalServices />
-      <Proceso />
       <Servicios />
+      <Proceso />
       <Nosotros />
       <PorQueElegirnos />
       {/* <TrustIndicators />  */}

@@ -125,7 +125,7 @@ export default function Contacto() {
                   ].map(({ day, hours }) => (
                     <div key={day} className="flex items-center justify-between gap-4 py-2.5">
                       <dt className="text-gray-800 font-semibold">{day}</dt>
-                      <dd className={hours === 'Cerrado' ? 'text-secondary font-semibold' : 'text-gray-600'}>
+                      <dd className={hours === 'Cerrado' ? 'text-secondary font-semibold whitespace-nowrap' : 'text-gray-600 whitespace-nowrap'}>
                         {hours}
                       </dd>
                     </div>
