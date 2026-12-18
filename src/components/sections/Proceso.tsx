@@ -10,6 +10,7 @@ import {
   ArrowRight,
   type LucideIcon,
 } from 'lucide-react';
+import Reveal from '@/components/ui/Reveal';
 
 interface Step {
   title: string;
@@ -55,12 +56,12 @@ export default function Proceso() {
     <section id="process" className="py-20 bg-surface relative overflow-hidden">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Título */}
-        <div className="text-center mb-12 lg:mb-16">
+        <Reveal className="text-center mb-12 lg:mb-16">
           <h2 className="text-4xl md:text-5xl font-black text-primary mb-4">¿Cómo Trabajamos?</h2>
           <p className="text-lg text-muted max-w-3xl mx-auto">
             Un proceso claro, de principio a fin, para que sepas qué pasa con tu motor en cada paso
           </p>
-        </div>
+        </Reveal>
 
         {/* Pasos */}
         <ol className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-x-6 gap-y-6 lg:gap-y-0">

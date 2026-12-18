@@ -3,6 +3,7 @@ import { motion, AnimatePresence, type PanInfo } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, Expand, ArrowRight } from 'lucide-react';
 import { galleryData, categories } from '@/data/galeria';
 import { cn } from '@/lib/utils';
+import Reveal from '@/components/ui/Reveal';
 
 export default function Galeria() {
   const [selectedCategory, setSelectedCategory] = useState('Todos');
@@ -48,12 +49,12 @@ export default function Galeria() {
     <section id="gallery" className="py-20 bg-surface relative overflow-hidden">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Encabezado */}
-        <div className="text-center mb-10">
+        <Reveal className="text-center mb-10">
           <h2 className="text-4xl md:text-5xl font-black text-primary mb-4">Galería de Trabajos</h2>
           <p className="text-lg text-muted max-w-3xl mx-auto">
             Trabajos reales hechos en nuestro taller
           </p>
-        </div>
+        </Reveal>
 
         {/* Filtros */}
         <div

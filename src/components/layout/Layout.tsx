@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { MotionConfig } from 'framer-motion';
 import Header from './Header';
 import Footer from './Footer';
 import BotonWhatsApp from '@/components/ui/BotonWhatsApp';
@@ -10,11 +11,13 @@ interface LayoutProps {
 
 export default function Layout({ children, className = '' }: LayoutProps) {
   return (
-    <div className="min-h-screen flex flex-col">
-      <Header />
-      <main className={`flex-grow ${className}`}>{children}</main>
-      <Footer />
-      <BotonWhatsApp />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen flex flex-col">
+        <Header />
+        <main className={`flex-grow ${className}`}>{children}</main>
+        <Footer />
+        <BotonWhatsApp />
+      </div>
+    </MotionConfig>
   );
 }

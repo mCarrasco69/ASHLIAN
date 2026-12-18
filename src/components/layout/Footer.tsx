@@ -1,6 +1,7 @@
 import { NAVIGATION } from '@/lib/constants';
 import { companyData } from '@/data/empresa';
 import { contactData } from '@/data/contacto';
+import { scrollBehavior } from '@/lib/utils';
 import { Mail, Phone, MapPin, Clock } from 'lucide-react';
 
 export default function Footer() {
@@ -14,7 +15,7 @@ export default function Footer() {
       const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
       window.scrollTo({
         top: offsetPosition,
-        behavior: 'smooth',
+        behavior: scrollBehavior(),
       });
     }
   };

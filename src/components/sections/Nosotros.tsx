@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Target, Eye, ChevronDown, type LucideIcon } from 'lucide-react';
+import Reveal from '@/components/ui/Reveal';
 
 const photos = [
   { src: '/images/motor1.jpeg', alt: 'Motor desarmado en el taller ASHLIAN' },
@@ -37,7 +38,7 @@ export default function Nosotros() {
     <section id="about" className="py-20 bg-white text-ink relative overflow-hidden">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16">
         {/* Nuestra Historia */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+        <Reveal className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
           <div>
             <h2 className="text-4xl md:text-5xl font-black text-primary mb-3">Nuestra Historia</h2>
             <p className="text-secondary font-semibold mb-6">
@@ -90,10 +91,10 @@ export default function Nosotros() {
               />
             ))}
           </div>
-        </div>
+        </Reveal>
 
         {/* Misión y Visión */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <Reveal className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {pillars.map(({ icon: Icon, title, summary, full }) => (
             <div key={title} className="bg-surface rounded-2xl p-6 border border-line">
               <div className="flex items-center gap-3 mb-3">
@@ -113,10 +114,10 @@ export default function Nosotros() {
               </details>
             </div>
           ))}
-        </div>
+        </Reveal>
 
         {/* Origen del Nombre */}
-        <div className="rounded-3xl bg-surface border border-line text-primary p-6 sm:p-10 grid grid-cols-1 md:grid-cols-[auto,1fr] gap-8 items-center">
+        <Reveal className="rounded-3xl bg-surface border border-line text-primary p-6 sm:p-10 grid grid-cols-1 md:grid-cols-[auto,1fr] gap-8 items-center">
           <img
             src="/logos/ASHLIAN_Simplificado 02.png"
             alt="Logo simplificado de ASHLIAN"
@@ -152,7 +153,7 @@ export default function Nosotros() {
               fabricamos desde cero con nuestras propias herramientas y maquinaria.
             </p>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

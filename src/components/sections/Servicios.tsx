@@ -16,6 +16,7 @@ import {
 import { AnimatePresence, motion } from 'framer-motion';
 import { whatsappUrl } from '@/data/contacto';
 import { cn } from '@/lib/utils';
+import Reveal from '@/components/ui/Reveal';
 
 interface ServiceCard {
   icon: LucideIcon;
@@ -120,12 +121,12 @@ export default function Servicios() {
     <section id="services" className="py-20 bg-white relative overflow-hidden">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center mb-10">
+        <Reveal className="text-center mb-10">
           <h2 className="text-4xl md:text-5xl font-black text-primary mb-4">Nuestros Servicios</h2>
           <p className="text-lg text-muted max-w-3xl mx-auto">
             Mecánica automotriz e ingeniería industrial en un solo lugar
           </p>
-        </div>
+        </Reveal>
 
         {/* Tabs */}
         <div className="flex justify-center mb-4">

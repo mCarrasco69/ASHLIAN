@@ -1,6 +1,7 @@
 import { Award, Clock, CheckCircle, Target, TrendingUp } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
+import Reveal from '@/components/ui/Reveal';
 
 const benefits = [
   {
@@ -66,12 +67,12 @@ export default function PorQueElegirnos() {
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Encabezado */}
-        <div className="text-center mb-14">
+        <Reveal className="text-center mb-14">
           <h2 className="text-4xl md:text-5xl font-black mb-4">¿Por Qué Elegir ASHLIAN?</h2>
           <p className="text-lg text-white/70 max-w-3xl mx-auto">
             La combinación perfecta de experiencia, tecnología y compromiso con la calidad
           </p>
-        </div>
+        </Reveal>
 
         {/* Beneficios */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
@@ -98,7 +99,14 @@ export default function PorQueElegirnos() {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: '-100px' }}
-          onViewportEnter={() => setHasAnimated(true)}
+          onViewportEnter={() => {
+            // Sin animación si la persona pidió reducir movimiento
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+              setCounts({ years: 15, engines: 5000, satisfaction: 98 });
+            } else {
+              setHasAnimated(true);
+            }
+          }}
           transition={{ duration: 0.5 }}
           className="rounded-2xl border border-white/10 bg-primary-deep/60 grid grid-cols-2 md:grid-cols-4"
         >

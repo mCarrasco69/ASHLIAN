@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { NAVIGATION } from '@/lib/constants';
 import { useScroll } from '@/hooks/useScroll';
-import { cn } from '@/lib/utils';
+import { cn, scrollBehavior } from '@/lib/utils';
 
 const NAV_ITEMS = [...NAVIGATION, { name: 'Contacto', href: '#contact' }] as const;
 const HEADER_OFFSET = 72;
@@ -12,7 +12,7 @@ const scrollToSection = (href: string) => {
   const element = document.getElementById(id);
   if (!element) return;
   const top = element.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET;
-  window.scrollTo({ top, behavior: 'smooth' });
+  window.scrollTo({ top, behavior: scrollBehavior() });
 };
 
 export default function Header() {
