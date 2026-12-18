@@ -14,13 +14,13 @@ export default function Footer() {
       const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
       window.scrollTo({
         top: offsetPosition,
-        behavior: 'smooth'
+        behavior: 'smooth',
       });
     }
   };
 
   return (
-    <footer className="bg-primary text-white">
+    <footer className="bg-primary-deep text-white">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {/* Logo y descripción */}
@@ -32,7 +32,7 @@ export default function Footer() {
                 className="h-10 w-auto mb-3"
               />
             </div>
-           {/* <h3 className="text-2xl font-black mb-4">{companyData.name}</h3> */}
+            {/* <h3 className="text-2xl font-black mb-4">{companyData.name}</h3> */}
             <p className="text-gray-300 mb-3 leading-relaxed text-sm">{companyData.tagline}</p>
             {/* <p className="text-gray-400 text-sm leading-relaxed">{companyData.description}</p> */}
           </div>
@@ -60,19 +60,30 @@ export default function Footer() {
             <h4 className="text-base font-bold mb-3 text-secondary">Contacto</h4>
             <ul className="space-y-2 text-gray-300 text-sm">
               <li>
-                <a href={contactData.phoneHref} className="flex items-center gap-2 hover:text-white transition-colors">
+                <a
+                  href={contactData.phoneHref}
+                  className="flex items-center gap-2 hover:text-white transition-colors"
+                >
                   <Phone className="w-4 h-4 text-secondary flex-shrink-0" />
                   {contactData.phone}
                 </a>
               </li>
               <li>
-                <a href={`mailto:${contactData.email}`} className="flex items-center gap-2 hover:text-white transition-colors">
+                <a
+                  href={`mailto:${contactData.email}`}
+                  className="flex items-center gap-2 hover:text-white transition-colors"
+                >
                   <Mail className="w-4 h-4 text-secondary flex-shrink-0" />
                   {contactData.email}
                 </a>
               </li>
               <li>
-                <a href={contactData.location.mapUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-white transition-colors">
+                <a
+                  href={contactData.location.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 hover:text-white transition-colors"
+                >
                   <MapPin className="w-4 h-4 text-secondary flex-shrink-0" />
                   {contactData.address.fullAddress}
                 </a>

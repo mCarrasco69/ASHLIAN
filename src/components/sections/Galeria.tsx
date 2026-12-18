@@ -45,14 +45,12 @@ export default function Galeria() {
   };
 
   return (
-    <section id="gallery" className="py-20 bg-primary-dark relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-96 h-96 bg-secondary/10 rounded-full blur-3xl" />
-
+    <section id="gallery" className="py-20 bg-surface relative overflow-hidden">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Encabezado */}
         <div className="text-center mb-10">
-          <h2 className="text-4xl md:text-5xl font-black text-white mb-4">Galería de Trabajos</h2>
-          <p className="text-lg text-gray-300 max-w-3xl mx-auto">
+          <h2 className="text-4xl md:text-5xl font-black text-primary mb-4">Galería de Trabajos</h2>
+          <p className="text-lg text-muted max-w-3xl mx-auto">
             Trabajos reales hechos en nuestro taller
           </p>
         </div>
@@ -74,7 +72,7 @@ export default function Galeria() {
                 'focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary',
                 selectedCategory === category
                   ? 'bg-secondary text-white shadow-lg'
-                  : 'bg-white/10 text-white border border-white/20 hover:border-white/50'
+                  : 'bg-white text-primary border border-line hover:border-primary/40'
               )}
             >
               {category}
@@ -103,7 +101,7 @@ export default function Galeria() {
                   <button
                     type="button"
                     onClick={() => setOpenIndex(index)}
-                    className="group relative block w-full h-full overflow-hidden rounded-2xl border border-white/10 bg-white/5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                    className="group relative block w-full h-full overflow-hidden rounded-2xl border border-line bg-white text-left shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
                     aria-label={`Ver foto: ${item.title}`}
                   >
                     <img
@@ -139,7 +137,7 @@ export default function Galeria() {
 
         {/* Llamada a la acción */}
         <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5 text-center">
-          <p className="text-white text-lg font-semibold">¿Tienes un trabajo parecido?</p>
+          <p className="text-primary text-lg font-semibold">¿Tienes un trabajo parecido?</p>
           <a
             href="#cotizar"
             className="group inline-flex items-center gap-2 rounded-full bg-secondary hover:bg-secondary-dark px-6 py-3 font-bold text-white transition-colors"

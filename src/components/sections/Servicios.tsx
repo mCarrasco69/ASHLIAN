@@ -44,8 +44,7 @@ const services: Record<Category, ServiceCard[]> = {
     {
       icon: Wrench,
       title: 'Reparación de Motores',
-      description:
-        'Diagnóstico y reparación completa de motores de gasolina y diésel.',
+      description: 'Diagnóstico y reparación completa de motores de gasolina y diésel.',
       features: ['Diagnóstico computarizado', 'Reparación completa', 'Garantía extendida'],
     },
     {
@@ -57,7 +56,8 @@ const services: Record<Category, ServiceCard[]> = {
     {
       icon: Cog,
       title: 'Overhaul de Vehículos',
-      description: 'Overhaul completo de vehículos pesados y ligeros para alargar la vida del motor.',
+      description:
+        'Overhaul completo de vehículos pesados y ligeros para alargar la vida del motor.',
       features: ['Vehículos pesados', 'Vehículos ligeros', 'Mantenimiento preventivo'],
     },
     {
@@ -96,7 +96,8 @@ const services: Record<Category, ServiceCard[]> = {
     {
       icon: HardHat,
       title: 'Mantenimiento Industrial',
-      description: 'Mantenimiento preventivo y correctivo de líneas de producción y maquinaria pesada.',
+      description:
+        'Mantenimiento preventivo y correctivo de líneas de producción y maquinaria pesada.',
       features: ['Diagnóstico técnico', 'Ajuste de precisión', 'Líneas de producción'],
     },
     {
@@ -116,12 +117,12 @@ export default function Servicios() {
   const current = services[active];
 
   return (
-    <section id="services" className="py-20 bg-neutral-50 relative overflow-hidden">
+    <section id="services" className="py-20 bg-white relative overflow-hidden">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center mb-10">
           <h2 className="text-4xl md:text-5xl font-black text-primary mb-4">Nuestros Servicios</h2>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+          <p className="text-lg text-muted max-w-3xl mx-auto">
             Mecánica automotriz e ingeniería industrial en un solo lugar
           </p>
         </div>
@@ -131,7 +132,7 @@ export default function Servicios() {
           <div
             role="tablist"
             aria-label="Categorías de servicios"
-            className="inline-flex rounded-full bg-white p-1.5 shadow-sm border border-primary/10"
+            className="inline-flex rounded-full bg-surface p-1.5 border border-line"
           >
             {categories.map((cat) => (
               <button
@@ -157,7 +158,7 @@ export default function Servicios() {
             ))}
           </div>
         </div>
-        <p className="text-center text-gray-500 text-sm mb-10">
+        <p className="text-center text-muted text-sm mb-10">
           {categories.find((c) => c.id === active)?.summary}
         </p>
 
@@ -178,13 +179,13 @@ export default function Servicios() {
             {current.map(({ icon: Icon, title, description, features }) => (
               <article
                 key={title}
-                className="group bg-white rounded-2xl p-6 border border-primary/10 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-secondary/40 transition-all duration-300 flex flex-col"
+                className="group bg-white rounded-2xl p-6 border border-line shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-secondary/40 transition-all duration-300 flex flex-col"
               >
                 <div className="w-14 h-14 rounded-xl bg-primary flex items-center justify-center mb-5 group-hover:bg-secondary transition-colors duration-300">
                   <Icon className="w-7 h-7 text-white" />
                 </div>
                 <h3 className="text-xl font-black text-primary mb-2">{title}</h3>
-                <p className="text-gray-600 text-sm leading-relaxed mb-4">{description}</p>
+                <p className="text-muted text-sm leading-relaxed mb-4">{description}</p>
                 <ul className="flex flex-wrap gap-2 mb-6 flex-grow content-start">
                   {features.map((feature) => (
                     <li
@@ -210,22 +211,22 @@ export default function Servicios() {
         </AnimatePresence>
 
         {/* Garantía */}
-        <div className="mt-14 bg-gradient-to-r from-secondary to-secondary-dark rounded-2xl p-6 md:p-8 text-white flex flex-col md:flex-row items-center gap-6 md:gap-10">
+        <div className="mt-14 bg-primary rounded-2xl p-6 md:p-8 text-white border-l-4 border-secondary flex flex-col md:flex-row items-center gap-6 md:gap-10">
           <div className="flex items-center gap-4">
-            <ShieldCheck className="w-14 h-14 flex-shrink-0" />
+            <ShieldCheck className="w-14 h-14 flex-shrink-0 text-secondary" />
             <div>
               <div className="text-4xl font-black leading-none whitespace-nowrap">6 a 12</div>
               <div className="font-semibold">meses de garantía</div>
             </div>
           </div>
-          <div className="hidden md:block w-px self-stretch bg-white/30" />
-          <p className="text-white/90 text-center md:text-left flex-1">
+          <div className="hidden md:block w-px self-stretch bg-white/15" />
+          <p className="text-white/75 text-center md:text-left flex-1">
             Todos nuestros trabajos incluyen garantía de 6 a 12 meses según el servicio, con soporte
             técnico. Estamos tan seguros de nuestro trabajo que lo respaldamos por escrito.
           </p>
           <a
             href="#cotizar"
-            className="bg-white text-secondary font-bold px-6 py-3 rounded-xl hover:bg-primary hover:text-white transition-colors whitespace-nowrap"
+            className="bg-secondary text-white font-bold px-6 py-3 rounded-xl hover:bg-secondary-dark transition-colors whitespace-nowrap"
           >
             Solicitar cotización
           </a>

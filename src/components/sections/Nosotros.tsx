@@ -34,19 +34,16 @@ export default function Nosotros() {
   const [showMore, setShowMore] = useState(false);
 
   return (
-    <section id="about" className="py-20 bg-primary text-white relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-96 h-96 bg-secondary/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-white/5 rounded-full blur-3xl" />
-
+    <section id="about" className="py-20 bg-white text-ink relative overflow-hidden">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16">
         {/* Nuestra Historia */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
           <div>
-            <h2 className="text-4xl md:text-5xl font-black mb-3">Nuestra Historia</h2>
+            <h2 className="text-4xl md:text-5xl font-black text-primary mb-3">Nuestra Historia</h2>
             <p className="text-secondary font-semibold mb-6">
               Más de 15 años de soluciones automotrices e industriales
             </p>
-            <div className="space-y-4 text-gray-200 text-lg leading-relaxed">
+            <div className="space-y-4 text-muted text-lg leading-relaxed">
               <p>
                 Somos un centro técnico integral nacido para unificar la mecánica automotriz
                 especializada y la ingeniería mecánica industrial bajo un mismo techo.
@@ -69,7 +66,7 @@ export default function Nosotros() {
               type="button"
               onClick={() => setShowMore((v) => !v)}
               aria-expanded={showMore}
-              className="mt-4 inline-flex items-center gap-2 font-bold text-secondary hover:text-secondary-light transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded"
+              className="mt-4 inline-flex items-center gap-2 font-bold text-secondary hover:text-secondary-dark transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded"
             >
               {showMore ? 'Leer menos' : 'Leer más'}
               <ChevronDown
@@ -87,7 +84,7 @@ export default function Nosotros() {
                 alt={photo.alt}
                 loading="lazy"
                 decoding="async"
-                className={`w-full h-full object-cover rounded-2xl border border-white/10 ${
+                className={`w-full h-full object-cover rounded-2xl border border-line ${
                   i === 0 ? 'row-span-2' : ''
                 }`}
               />
@@ -98,28 +95,28 @@ export default function Nosotros() {
         {/* Misión y Visión */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {pillars.map(({ icon: Icon, title, summary, full }) => (
-            <div key={title} className="bg-white/10 rounded-2xl p-6 border border-white/15">
+            <div key={title} className="bg-surface rounded-2xl p-6 border border-line">
               <div className="flex items-center gap-3 mb-3">
                 <span className="w-10 h-10 bg-secondary rounded-xl flex items-center justify-center flex-shrink-0">
                   <Icon className="w-5 h-5 text-white" />
                 </span>
-                <h3 className="text-2xl font-black">{title}</h3>
+                <h3 className="text-2xl font-black text-primary">{title}</h3>
               </div>
-              <p className="text-gray-100 leading-relaxed">{summary}</p>
+              <p className="text-ink leading-relaxed">{summary}</p>
               <details className="group mt-3">
-                <summary className="cursor-pointer list-none inline-flex items-center gap-1 text-sm font-semibold text-secondary hover:text-secondary-light">
+                <summary className="cursor-pointer list-none inline-flex items-center gap-1 text-sm font-semibold text-secondary hover:text-secondary-dark">
                   <span className="group-open:hidden">Ver texto completo</span>
                   <span className="hidden group-open:inline">Ocultar</span>
                   <ChevronDown className="w-4 h-4 transition-transform group-open:rotate-180" />
                 </summary>
-                <p className="mt-2 text-sm text-gray-300 leading-relaxed">{full}</p>
+                <p className="mt-2 text-sm text-muted leading-relaxed">{full}</p>
               </details>
             </div>
           ))}
         </div>
 
         {/* Origen del Nombre */}
-        <div className="rounded-3xl bg-white text-primary p-6 sm:p-10 grid grid-cols-1 md:grid-cols-[auto,1fr] gap-8 items-center">
+        <div className="rounded-3xl bg-surface border border-line text-primary p-6 sm:p-10 grid grid-cols-1 md:grid-cols-[auto,1fr] gap-8 items-center">
           <img
             src="/logos/ASHLIAN_Simplificado 02.png"
             alt="Logo simplificado de ASHLIAN"
@@ -133,11 +130,11 @@ export default function Nosotros() {
             <div className="flex flex-wrap justify-center md:justify-start items-center gap-2 sm:gap-3 mb-5">
               {nameParts.map(({ syllable, name }, i) => (
                 <div key={name} className="flex items-center gap-2 sm:gap-3">
-                  <div className="rounded-xl border-2 border-primary/10 px-3 py-2 text-center">
+                  <div className="rounded-xl border-2 border-line bg-white px-3 py-2 text-center">
                     <div className="text-2xl font-black leading-none text-secondary">
                       {syllable}
                     </div>
-                    <div className="text-xs font-semibold text-gray-500 mt-1">{name}</div>
+                    <div className="text-xs font-semibold text-muted mt-1">{name}</div>
                   </div>
                   {i < nameParts.length - 1 && (
                     <span className="text-xl font-black text-primary/30">+</span>
@@ -147,7 +144,7 @@ export default function Nosotros() {
               <span className="text-xl font-black text-primary/30">=</span>
               <span className="text-2xl sm:text-3xl font-black tracking-wide">ASHLIAN</span>
             </div>
-            <p className="text-gray-600 leading-relaxed">
+            <p className="text-muted leading-relaxed">
               ASHLIAN une los nombres de nuestros tres hijos: Ashley, Liam y Ángel. La familia es el
               origen y el compromiso del taller. La{' '}
               <strong className="text-secondary">tuerca</strong> y el{' '}

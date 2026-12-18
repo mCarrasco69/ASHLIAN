@@ -52,12 +52,12 @@ const steps: Step[] = [
 
 export default function Proceso() {
   return (
-    <section id="process" className="py-20 bg-white relative overflow-hidden">
+    <section id="process" className="py-20 bg-surface relative overflow-hidden">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Título */}
         <div className="text-center mb-12 lg:mb-16">
           <h2 className="text-4xl md:text-5xl font-black text-primary mb-4">¿Cómo Trabajamos?</h2>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+          <p className="text-lg text-muted max-w-3xl mx-auto">
             Un proceso claro, de principio a fin, para que sepas qué pasa con tu motor en cada paso
           </p>
         </div>
@@ -87,16 +87,16 @@ export default function Proceso() {
                 />
               )}
 
-              <div className="relative z-10 flex-shrink-0 w-16 h-16 rounded-full bg-primary text-white flex items-center justify-center border-4 border-white shadow-md lg:mb-4">
+              <div className="relative z-10 flex-shrink-0 w-16 h-16 rounded-full bg-primary text-white flex items-center justify-center border-4 border-surface shadow-md lg:mb-4">
                 <Icon className="w-7 h-7" />
-                <span className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-secondary text-white text-xs font-black flex items-center justify-center border-2 border-white">
+                <span className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-secondary text-white text-xs font-black flex items-center justify-center border-2 border-surface">
                   {index + 1}
                 </span>
               </div>
 
               <div className="pt-1 lg:pt-0">
                 <h3 className="text-lg font-black text-primary leading-tight mb-1">{title}</h3>
-                <p className="text-sm text-gray-600 leading-relaxed">{description}</p>
+                <p className="text-sm text-muted leading-relaxed">{description}</p>
               </div>
             </motion.li>
           ))}
@@ -104,7 +104,7 @@ export default function Proceso() {
 
         {/* Cierre */}
         <div className="mt-12 lg:mt-16 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <div className="inline-flex items-center gap-2 bg-primary/5 text-primary rounded-full px-5 py-2.5 border border-primary/10">
+          <div className="inline-flex items-center gap-2 bg-white text-primary rounded-full px-5 py-2.5 border border-line">
             <Award className="w-5 h-5 text-secondary" />
             <span className="font-semibold text-sm">Proceso certificado ISO 9001</span>
           </div>

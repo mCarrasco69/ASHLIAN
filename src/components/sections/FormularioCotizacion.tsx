@@ -63,7 +63,7 @@ export default function FormularioCotizacion() {
       className="bg-white rounded-2xl p-6 md:p-8 border border-primary/10 shadow-lg scroll-mt-24"
     >
       <h3 className="text-2xl font-black text-primary mb-1">Solicita tu cotización</h3>
-      <p className="text-gray-600 mb-6 text-sm">
+      <p className="text-muted mb-6 text-sm">
         Completa el formulario y te abriremos WhatsApp con tu mensaje listo para enviar.
       </p>
 

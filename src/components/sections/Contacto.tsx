@@ -14,15 +14,18 @@ export default function Contacto() {
     },
     {
       question: '¿Qué servicios pueden cotizar?',
-      answer: 'Reparación de motores, rectificación, overhaul, soldadura técnica, fabricación de piezas industriales y más.',
+      answer:
+        'Reparación de motores, rectificación, overhaul, soldadura técnica, fabricación de piezas industriales y más.',
     },
     {
       question: '¿Ofrecen garantía en sus servicios?',
-      answer: 'Sí. Según el tipo de trabajo, la garantía va de 6 a 12 meses. Te la confirmamos por escrito en la cotización.',
+      answer:
+        'Sí. Según el tipo de trabajo, la garantía va de 6 a 12 meses. Te la confirmamos por escrito en la cotización.',
     },
     {
       question: '¿Atienden a particulares y empresas?',
-      answer: 'Sí, atendemos tanto a conductores particulares como a empresas con flotas vehiculares.',
+      answer:
+        'Sí, atendemos tanto a conductores particulares como a empresas con flotas vehiculares.',
     },
   ];
 
@@ -30,7 +33,7 @@ export default function Contacto() {
     setOpenFaq(openFaq === index ? null : index);
   };
   return (
-    <section id="contact" className="py-20 bg-gradient-to-b from-white to-neutral-50 relative overflow-hidden">
+    <section id="contact" className="py-20 bg-white relative overflow-hidden">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-5">
         <div
@@ -53,8 +56,10 @@ export default function Contacto() {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-black text-primary mb-4">Contacto y cotizaciones</h2>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+          <h2 className="text-4xl md:text-5xl font-black text-primary mb-4">
+            Contacto y cotizaciones
+          </h2>
+          <p className="text-lg text-muted max-w-3xl mx-auto">
             Estamos listos para ayudarte con tus necesidades automotrices e industriales
           </p>
         </motion.div>
@@ -107,7 +112,7 @@ export default function Contacto() {
                       </span>
                       <span className="min-w-0">
                         <span className="block text-sm font-semibold text-primary">{label}</span>
-                        <span className="block text-gray-600 break-words group-hover:text-primary transition-colors">
+                        <span className="block text-muted break-words group-hover:text-primary transition-colors">
                           {value}
                         </span>
                       </span>
@@ -130,7 +135,13 @@ export default function Contacto() {
                   ].map(({ day, hours }) => (
                     <div key={day} className="flex items-center justify-between gap-4 py-2.5">
                       <dt className="text-gray-800 font-semibold">{day}</dt>
-                      <dd className={hours === 'Cerrado' ? 'text-secondary font-semibold whitespace-nowrap' : 'text-gray-600 whitespace-nowrap'}>
+                      <dd
+                        className={
+                          hours === 'Cerrado'
+                            ? 'text-secondary font-semibold whitespace-nowrap'
+                            : 'text-muted whitespace-nowrap'
+                        }
+                      >
                         {hours}
                       </dd>
                     </div>
@@ -138,7 +149,6 @@ export default function Contacto() {
                 </dl>
               </div>
             </motion.div>
-
           </div>
 
           {/* Google Maps */}
@@ -171,7 +181,9 @@ export default function Contacto() {
 
           {/* FAQ Section */}
           <div>
-            <h3 className="text-2xl font-black text-primary mb-6 text-center">Preguntas Frecuentes</h3>
+            <h3 className="text-2xl font-black text-primary mb-6 text-center">
+              Preguntas Frecuentes
+            </h3>
             <div className="space-y-4">
               {faqs.map((faq, index) => (
                 <div
@@ -197,7 +209,7 @@ export default function Contacto() {
                       height: openFaq === index ? 'auto' : 0,
                       opacity: openFaq === index ? 1 : 0,
                     }}
-                    transition={{ duration: 0.2, ease: "linear" }}
+                    transition={{ duration: 0.2, ease: 'linear' }}
                     className="overflow-hidden"
                   >
                     <div className="px-6 py-4 bg-primary">
