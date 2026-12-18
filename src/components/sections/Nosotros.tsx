@@ -3,9 +3,9 @@ import { Target, Eye, ChevronDown, type LucideIcon } from 'lucide-react';
 import Reveal from '@/components/ui/Reveal';
 
 const photos = [
-  { src: '/images/motor1.jpeg', alt: 'Motor desarmado en el taller ASHLIAN' },
-  { src: '/images/retificion.jpeg', alt: 'Culata rectificada' },
-  { src: '/images/desarmadomotor1.jpeg', alt: 'Extracción de motor con grúa' },
+  { src: '/images/motor1.webp', alt: 'Motor desarmado en el taller ASHLIAN' },
+  { src: '/images/retificion.webp', alt: 'Culata rectificada' },
+  { src: '/images/desarmadomotor1.webp', alt: 'Extracción de motor con grúa' },
 ];
 
 const pillars: { icon: LucideIcon; title: string; summary: string; full: string }[] = [

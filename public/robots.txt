@@ -1,15 +1,8 @@
-# Robots.txt for ASHLIAN
-# Allow all crawlers to access the site
+# DEMO PARA CLASE: no indexar.
+# Para producción, cambiar a:
+#   User-agent: *
+#   Allow: /
+#   Sitemap: https://ashlian.com/sitemap.xml
 
 User-agent: *
-Allow: /
-
-# Disallow specific paths if needed
-# Disallow: /admin/
-# Disallow: /private/
-
-# Sitemap location
-Sitemap: https://ashlian.com/sitemap.xml
-
-# Crawl delay (optional)
-Crawl-delay: 1
+Disallow: /
