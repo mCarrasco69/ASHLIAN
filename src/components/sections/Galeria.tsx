@@ -50,7 +50,7 @@ export default function Galeria() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Encabezado */}
         <Reveal className="text-center mb-10">
-          <h2 className="text-4xl md:text-5xl font-black text-primary mb-4">Galería de Trabajos</h2>
+          <h2 className="text-4xl md:text-5xl font-black text-primary mb-4">Galería de trabajos</h2>
           <p className="text-lg text-muted max-w-3xl mx-auto">
             Trabajos reales hechos en nuestro taller
           </p>

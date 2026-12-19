@@ -6,7 +6,6 @@ import {
   Wrench,
   ShieldCheck,
   Headset,
-  Award,
   ArrowRight,
   type LucideIcon,
 } from 'lucide-react';
@@ -57,7 +56,7 @@ export default function Proceso() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Título */}
         <Reveal className="text-center mb-12 lg:mb-16">
-          <h2 className="text-4xl md:text-5xl font-black text-primary mb-4">¿Cómo Trabajamos?</h2>
+          <h2 className="text-4xl md:text-5xl font-black text-primary mb-4">¿Cómo trabajamos?</h2>
           <p className="text-lg text-muted max-w-3xl mx-auto">
             Un proceso claro, de principio a fin, para que sepas qué pasa con tu motor en cada paso
           </p>
@@ -106,8 +105,8 @@ export default function Proceso() {
         {/* Cierre */}
         <div className="mt-12 lg:mt-16 flex flex-col sm:flex-row items-center justify-center gap-4">
           <div className="inline-flex items-center gap-2 bg-white text-primary rounded-full px-5 py-2.5 border border-line">
-            <Award className="w-5 h-5 text-secondary" />
-            <span className="font-semibold text-sm">Proceso certificado ISO 9001</span>
+            <ClipboardCheck className="w-5 h-5 text-secondary" />
+            <span className="font-semibold text-sm">Cotización clara antes de empezar</span>
           </div>
           <a
             href="#cotizar"

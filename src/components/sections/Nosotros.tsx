@@ -37,12 +37,12 @@ export default function Nosotros() {
   return (
     <section id="about" className="py-20 bg-white text-ink relative overflow-hidden">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16">
-        {/* Nuestra Historia */}
+        {/* Nuestra historia */}
         <Reveal className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
           <div>
-            <h2 className="text-4xl md:text-5xl font-black text-primary mb-3">Nuestra Historia</h2>
+            <h2 className="text-4xl md:text-5xl font-black text-primary mb-3">Nuestra historia</h2>
             <p className="text-secondary font-semibold mb-6">
-              Más de 15 años de soluciones automotrices e industriales
+              Más de 10 años de soluciones automotrices e industriales
             </p>
             <div className="space-y-4 text-muted text-lg leading-relaxed">
               <p>

@@ -160,7 +160,7 @@ export default function Contacto() {
               transition={{ duration: 0.5, delay: 0.1 }}
               className="lg:col-span-5 bg-gradient-to-br from-primary/5 to-primary/10 rounded-2xl p-6 md:p-8 border border-primary/10 flex flex-col"
             >
-              <h3 className="text-2xl font-black text-primary mb-6">Información de Contacto</h3>
+              <h3 className="text-2xl font-black text-primary mb-6">Información de contacto</h3>
               <ul className="space-y-5">
                 {[
                   {
@@ -207,11 +207,11 @@ export default function Contacto() {
               <div className="mt-8 bg-white/70 rounded-xl p-6 border border-primary/10">
                 <div className="flex items-center gap-3 mb-4">
                   <Clock className="w-6 h-6 text-secondary" />
-                  <h4 className="text-lg font-black text-primary">Horarios de Atención</h4>
+                  <h4 className="text-lg font-black text-primary">Horario de atención</h4>
                 </div>
                 <dl className="divide-y divide-primary/10">
                   {[
-                    { day: 'Lunes a Viernes', hours: contactData.hours.weekdays },
+                    { day: 'Lunes a viernes', hours: contactData.hours.weekdays },
                     { day: 'Sábado', hours: contactData.hours.saturday },
                     { day: 'Domingo', hours: contactData.hours.sunday },
                   ].map(({ day, hours }) => (
@@ -289,10 +289,10 @@ export default function Contacto() {
                 Resolvemos tus dudas
               </p>
               <h3 className="text-3xl md:text-4xl font-black text-white leading-tight mb-3">
-                Preguntas Frecuentes
+                Preguntas frecuentes
               </h3>
               <p className="text-[#C9D1E6] leading-relaxed mb-6">
-                Lo que más nos preguntan antes de traer su motor o su pieza al taller.
+                Lo que más nos preguntan antes de traer tu motor o tu pieza al taller.
               </p>
 
               {ctaCard('hidden lg:block')}

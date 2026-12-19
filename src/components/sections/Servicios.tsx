@@ -44,26 +44,26 @@ const services: Record<Category, ServiceCard[]> = {
   automotriz: [
     {
       icon: Wrench,
-      title: 'Reparación de Motores',
+      title: 'Reparación de motores',
       description: 'Diagnóstico y reparación completa de motores de gasolina y diésel.',
-      features: ['Diagnóstico computarizado', 'Reparación completa', 'Garantía extendida'],
+      features: ['Diagnóstico computarizado', 'Reparación completa', 'Garantía de 6 a 12 meses'],
     },
     {
       icon: Settings,
-      title: 'Rectificación de Motores',
+      title: 'Rectificación de motores',
       description: 'Rectificación de bloques, culatas y cigüeñales con maquinaria de precisión.',
       features: ['Bloques y culatas', 'Cigüeñales', 'Tolerancias críticas'],
     },
     {
       icon: Cog,
-      title: 'Overhaul de Vehículos',
+      title: 'Overhaul de vehículos',
       description:
         'Overhaul completo de vehículos pesados y ligeros para alargar la vida del motor.',
       features: ['Vehículos pesados', 'Vehículos ligeros', 'Mantenimiento preventivo'],
     },
     {
       icon: Car,
-      title: 'Mecánica Especializada',
+      title: 'Mecánica especializada',
       description: 'Mecánica general y especializada para todo tipo de vehículos.',
       features: ['Todas las marcas', 'Mantenimiento preventivo', 'Diagnóstico experto'],
     },
@@ -71,14 +71,14 @@ const services: Record<Category, ServiceCard[]> = {
   industrial: [
     {
       icon: Flame,
-      title: 'Soldadura Técnica',
+      title: 'Soldadura técnica',
       description:
         'Procesos TIG, MIG y eléctrica para estructuras de alta resistencia y recuperación de piezas.',
       features: ['TIG / MIG / Eléctrica', 'Acero inoxidable', 'Recuperación de piezas'],
     },
     {
       icon: Factory,
-      title: 'Fabricación de Piezas',
+      title: 'Fabricación de piezas',
       description: 'Piezas industriales a medida, desde prototipos hasta producción en serie.',
       features: ['Maquinaria CNC', 'Ingeniería inversa', 'Producción en serie'],
     },
@@ -96,14 +96,14 @@ const services: Record<Category, ServiceCard[]> = {
     },
     {
       icon: HardHat,
-      title: 'Mantenimiento Industrial',
+      title: 'Mantenimiento industrial',
       description:
         'Mantenimiento preventivo y correctivo de líneas de producción y maquinaria pesada.',
       features: ['Diagnóstico técnico', 'Ajuste de precisión', 'Líneas de producción'],
     },
     {
       icon: Ruler,
-      title: 'Ingeniería Mecánica',
+      title: 'Ingeniería mecánica',
       description: 'Soluciones de ingeniería para proyectos industriales complejos.',
       features: ['Diseño técnico', 'Consultoría', 'Proyectos llave en mano'],
     },
@@ -122,7 +122,7 @@ export default function Servicios() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <Reveal className="text-center mb-10">
-          <h2 className="text-4xl md:text-5xl font-black text-primary mb-4">Nuestros Servicios</h2>
+          <h2 className="text-4xl md:text-5xl font-black text-primary mb-4">Nuestros servicios</h2>
           <p className="text-lg text-muted max-w-3xl mx-auto">
             Mecánica automotriz e ingeniería industrial en un solo lugar
           </p>

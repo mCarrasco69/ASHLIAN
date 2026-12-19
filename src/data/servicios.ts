@@ -4,9 +4,9 @@ export const servicesData = [
   {
     id: 'service-1',
     slug: 'reparacion-motores',
-    title: 'Reparación de Motores',
+    title: 'Reparación de motores',
     description:
-      'Diagnóstico y reparación especializada de motores de vehículos con garantía de calidad.',
+      'Diagnóstico y reparación especializada de motores de vehículos con garantía por escrito.',
     icon: '⚙️',
     order: 1,
     active: true,
@@ -14,7 +14,7 @@ export const servicesData = [
   {
     id: 'service-2',
     slug: 'rectificacion-motores',
-    title: 'Rectificación de Motores',
+    title: 'Rectificación de motores',
     description:
       'Rectificación precisa de bloques y cabezas de motor con maquinaria de alta precisión.',
     icon: '🔧',
@@ -24,8 +24,8 @@ export const servicesData = [
   {
     id: 'service-3',
     slug: 'overhaul-vehiculos',
-    title: 'Overhaul de Vehículos',
-    description: 'Reconstrucción completa de vehículos con garantía y certificación de calidad.',
+    title: 'Overhaul de vehículos',
+    description: 'Reconstrucción completa de vehículos con garantía por escrito.',
     icon: '🚗',
     order: 3,
     active: true,
@@ -33,7 +33,7 @@ export const servicesData = [
   {
     id: 'service-4',
     slug: 'mecanica-automotriz',
-    title: 'Mecánica Automotriz',
+    title: 'Mecánica automotriz',
     description: 'Servicios de mecánica general y especializada para todo tipo de vehículos.',
     icon: '🔩',
     order: 4,
@@ -42,7 +42,7 @@ export const servicesData = [
   {
     id: 'service-5',
     slug: 'ingenieria-mecanica',
-    title: 'Ingeniería Mecánica Industrial',
+    title: 'Ingeniería mecánica industrial',
     description: 'Soluciones de ingeniería para aplicaciones industriales y proyectos especiales.',
     icon: '🏭',
     order: 5,
@@ -51,7 +51,7 @@ export const servicesData = [
   {
     id: 'service-6',
     slug: 'fabricacion-piezas',
-    title: 'Fabricación de Piezas',
+    title: 'Fabricación de piezas',
     description: 'Fabricación de piezas industriales a medida con maquinaria CNC y convencional.',
     icon: '⚡',
     order: 6,
@@ -60,7 +60,7 @@ export const servicesData = [
   {
     id: 'service-7',
     slug: 'soldadura-tecnica',
-    title: 'Soldadura Técnica',
+    title: 'Soldadura técnica',
     description:
       'Soldadura especializada con equipos de alta precisión para aplicaciones críticas.',
     icon: '🔥',

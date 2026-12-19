@@ -10,7 +10,7 @@ const terminos: Section[] = [
   {
     title: '1. Aceptación',
     body: [
-      'Al usar este sitio web aceptas estos Términos de Uso. Si no estás de acuerdo con ellos, te pedimos no utilizar el sitio.',
+      'Al usar este sitio web aceptas estos términos de uso. Si no estás de acuerdo con ellos, te pedimos no utilizar el sitio.',
     ],
   },
   {
@@ -99,8 +99,8 @@ const privacidad: Section[] = [
 ];
 
 const PAGES = {
-  terminos: { title: 'Términos de Uso', icon: FileText, sections: terminos },
-  privacidad: { title: 'Aviso de Privacidad', icon: ShieldCheck, sections: privacidad },
+  terminos: { title: 'Términos de uso', icon: FileText, sections: terminos },
+  privacidad: { title: 'Aviso de privacidad', icon: ShieldCheck, sections: privacidad },
 } as const;
 
 export type LegalSlug = keyof typeof PAGES;

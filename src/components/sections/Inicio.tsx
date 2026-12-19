@@ -1,10 +1,10 @@
 import heroImg from '@/assets/images/hero-taller.webp';
 import { motion } from 'framer-motion';
-import { Award, ArrowRight, CalendarCheck, ShieldCheck, Wrench, MapPin } from 'lucide-react';
+import { ArrowRight, CalendarCheck, ShieldCheck, Wrench, MapPin } from 'lucide-react';
 import Boton from '@/components/ui/Boton';
 
 const stats = [
-  { icon: CalendarCheck, value: '15+', label: 'años de experiencia' },
+  { icon: CalendarCheck, value: '10+', label: 'años de experiencia' },
   { icon: ShieldCheck, value: '6–12', label: 'meses de garantía' },
   { icon: Wrench, value: '10', label: 'servicios especializados' },
   { icon: MapPin, value: 'TGU', label: 'Tegucigalpa, Honduras' },
@@ -82,8 +82,8 @@ export default function Inicio() {
               {...fadeUp(0.4)}
               className="mt-6 inline-flex items-center gap-2 text-sm text-white/60"
             >
-              <Award className="w-4 h-4 text-secondary" />
-              Proceso certificado ISO 9001
+              <ShieldCheck className="w-4 h-4 text-secondary" />
+              Garantía por escrito en cada trabajo
             </motion.p>
           </div>
         </div>

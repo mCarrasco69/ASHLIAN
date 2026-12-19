@@ -40,7 +40,7 @@ export default function Footer() {
             <div className="mb-4">
               <img
                 src="/logos/ASHLIAN_Blanco.png"
-                alt="ASHLIAN Logo"
+                alt="Logotipo de ASHLIAN"
                 className="h-10 w-auto mb-3"
               />
             </div>
@@ -132,10 +132,10 @@ export default function Footer() {
           <p className="text-xs">{companyData.legal.copyright}</p>
           <nav aria-label="Páginas legales" className="flex gap-5 text-xs">
             <a href="/terminos" className="hover:text-white transition-colors">
-              Términos de Uso
+              Términos de uso
             </a>
             <a href="/privacidad" className="hover:text-white transition-colors">
-              Aviso de Privacidad
+              Aviso de privacidad
             </a>
           </nav>
         </div>

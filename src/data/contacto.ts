@@ -16,14 +16,15 @@ export const contactData = {
     fullAddress: 'Tegucigalpa, Francisco Morazán, Honduras',
   },
   hours: {
-    weekdays: '8:00 AM - 6:00 PM',
-    saturday: '9:00 AM - 2:00 PM',
+    weekdays: '8:00 a. m. – 6:00 p. m.',
+    saturday: '9:00 a. m. – 2:00 p. m.',
     sunday: 'Cerrado',
   },
   location: {
     lat: 14.0981372,
     lng: -87.1969148,
-    mapUrl: 'https://www.google.com/maps/place/Centro+Mecánico+Industrial+ASHLIAN/@14.0997639,-87.1959928,15z/data=!4m6!3m5!1s0x8f6fa38c052bf5cb:0x409e71ae053c1947!8m2!3d14.0981372!4d-87.1969148!16s%2Fg%2F11krq5tvsh?entry=ttu',
+    mapUrl:
+      'https://www.google.com/maps/place/Centro+Mecánico+Industrial+ASHLIAN/@14.0997639,-87.1959928,15z/data=!4m6!3m5!1s0x8f6fa38c052bf5cb:0x409e71ae053c1947!8m2!3d14.0981372!4d-87.1969148!16s%2Fg%2F11krq5tvsh?entry=ttu',
   },
 };
 
@@ -36,22 +37,22 @@ export const serviceOptions = [
   {
     group: 'Automotriz',
     options: [
-      'Reparación de Motores',
-      'Rectificación de Motores',
-      'Overhaul de Vehículos',
-      'Mecánica Especializada',
+      'Reparación de motores',
+      'Rectificación de motores',
+      'Overhaul de vehículos',
+      'Mecánica especializada',
     ],
   },
   {
     group: 'Industrial',
     options: [
-      'Soldadura Técnica',
-      'Fabricación de Piezas',
+      'Soldadura técnica',
+      'Fabricación de piezas',
       'Tornería',
       'Fresado',
-      'Mantenimiento Industrial',
-      'Ingeniería Mecánica',
+      'Mantenimiento industrial',
+      'Ingeniería mecánica',
     ],
   },
-  { group: 'Otro', options: ['Otro / No estoy seguro'] },
+  { group: 'Otro', options: ['Otro / no estoy seguro'] },
 ];

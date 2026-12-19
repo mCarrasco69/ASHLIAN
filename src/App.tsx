@@ -29,7 +29,6 @@ function App() {
       <Proceso />
       <Nosotros />
       <PorQueElegirnos />
-      {/* <TrustIndicators />  */}
       <Suspense fallback={<div className="py-20 text-center">Cargando galería...</div>}>
         <LazyGallery />
       </Suspense>

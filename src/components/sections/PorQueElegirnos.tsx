@@ -1,4 +1,4 @@
-import { Award, Clock, CheckCircle, Target, TrendingUp } from 'lucide-react';
+import { Award, Clock, CheckCircle, Target, Users } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import Reveal from '@/components/ui/Reveal';
@@ -6,59 +6,49 @@ import Reveal from '@/components/ui/Reveal';
 const benefits = [
   {
     icon: Target,
-    title: 'Soluciones Integrales',
+    title: 'Soluciones integrales',
     description:
-      'Todo lo que necesitas en un solo lugar: desde diagnóstico hasta reparación completa.',
+      'Todo lo que necesitas en un solo lugar: desde el diagnóstico hasta la reparación completa.',
   },
   {
     icon: Award,
-    title: 'Experiencia Comprobada',
-    description: 'Más de 15 años en el mercado con miles de clientes satisfechos.',
+    title: 'Experiencia comprobada',
+    description: 'Más de 10 años de experiencia práctica en trabajos automotrices e industriales.',
   },
   {
     icon: CheckCircle,
-    title: 'Calidad Premium',
-    description: 'Piezas originales, maquinaria CNC y técnicos certificados.',
+    title: 'Trabajo de precisión',
+    description: 'Revisamos cada pieza y te explicamos el trabajo antes de empezar.',
   },
   {
     icon: Clock,
-    title: 'Ahorro de Tiempo',
-    description: 'Procesos optimizados para entregas rápidas sin comprometer calidad.',
+    title: 'Ahorro de tiempo',
+    description: 'Procesos ordenados para entregar a tiempo sin descuidar la calidad.',
   },
 ];
 
+const YEARS = 10;
+
 export default function PorQueElegirnos() {
-  const [counts, setCounts] = useState({ years: 0, engines: 0, satisfaction: 0 });
+  const [years, setYears] = useState(0);
   const [hasAnimated, setHasAnimated] = useState(false);
 
   useEffect(() => {
     if (!hasAnimated) return;
-    const timers: number[] = [];
-    const animateCount = (target: number, key: keyof typeof counts) => {
-      let current = 0;
-      const increment = target / 50;
-      const timer = window.setInterval(() => {
-        current += increment;
-        if (current >= target) {
-          setCounts((prev) => ({ ...prev, [key]: target }));
-          window.clearInterval(timer);
-        } else {
-          setCounts((prev) => ({ ...prev, [key]: Math.floor(current) }));
-        }
-      }, 30);
-      timers.push(timer);
-    };
-    animateCount(15, 'years');
-    animateCount(5000, 'engines');
-    animateCount(98, 'satisfaction');
-    return () => timers.forEach((t) => window.clearInterval(t));
+    let current = 0;
+    const timer = window.setInterval(() => {
+      current += 1;
+      setYears(Math.min(current, YEARS));
+      if (current >= YEARS) window.clearInterval(timer);
+    }, 80);
+    return () => window.clearInterval(timer);
   }, [hasAnimated]);
 
   const metrics = [
-    { value: `${counts.years}+`, label: 'Años de experiencia' },
-    { value: `${counts.engines.toLocaleString('es-HN')}+`, label: 'Motores reparados' },
-    { value: `${counts.satisfaction}%`, label: 'Clientes satisfechos' },
-    { value: '24/7', label: 'Soporte técnico' },
+    { value: `${years}+`, label: 'Años de experiencia' },
+    { value: '6–12', label: 'Meses de garantía' },
+    { value: '10', label: 'Servicios especializados' },
+    { value: 'L–S', label: 'Atención de lunes a sábado' },
   ];
 
   return (
@@ -68,9 +58,9 @@ export default function PorQueElegirnos() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Encabezado */}
         <Reveal className="text-center mb-14">
-          <h2 className="text-4xl md:text-5xl font-black mb-4">¿Por Qué Elegir ASHLIAN?</h2>
+          <h2 className="text-4xl md:text-5xl font-black mb-4">¿Por qué elegir ASHLIAN?</h2>
           <p className="text-lg text-white/70 max-w-3xl mx-auto">
-            La combinación perfecta de experiencia, tecnología y compromiso con la calidad
+            Experiencia, precisión y compromiso con la calidad en cada trabajo
           </p>
         </Reveal>
 
@@ -102,7 +92,7 @@ export default function PorQueElegirnos() {
           onViewportEnter={() => {
             // Sin animación si la persona pidió reducir movimiento
             if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-              setCounts({ years: 15, engines: 5000, satisfaction: 98 });
+              setYears(YEARS);
             } else {
               setHasAnimated(true);
             }
@@ -126,8 +116,8 @@ export default function PorQueElegirnos() {
         </motion.div>
 
         <p className="mt-8 flex items-center justify-center gap-2 text-white/70 font-semibold">
-          <TrendingUp className="w-5 h-5 text-secondary" />
-          Crecimiento constante desde 2010
+          <Users className="w-5 h-5 text-secondary" />
+          Atendemos a particulares, talleres y empresas
         </p>
       </div>
     </section>
