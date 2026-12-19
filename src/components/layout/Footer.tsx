@@ -8,7 +8,6 @@ import { whatsappUrl } from '@/data/contacto';
 const INTEREST_LINKS = [
   { label: 'Ubicación en Google Maps', href: contactData.location.mapUrl },
   { label: 'Escríbenos por WhatsApp', href: whatsappUrl('Hola, vengo del sitio web de ASHLIAN') },
-  { label: 'NHTSA: seguridad vial y llamados a revisión', href: 'https://www.nhtsa.gov/es' },
   {
     label: 'Cómo funciona un motor de combustión',
     href: 'https://es.wikipedia.org/wiki/Motor_de_combusti%C3%B3n_interna',
